@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة الوحدة الأولى: أقاربي — ثاني ابتدائي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf7ef;
+      --card: #fffdf8;
+      --soft: #f4ecdc;
+      --ink: #243028;
+      --muted: #6e7570;
+      --green: #2f5e24;
+      --teal: #0f6b6e;
+      --amber: #c97a16;
+      --border: #dfd2b8;
+      --ok: #1e7a46;
+      --err: #b4322a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Amiri", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      font-size: 19px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      color: var(--green);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      font-family: "Amiri", serif;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      background: var(--card);
+      color: var(--ink);
+      transition: 0.15s ease;
+    }
+
+    button:hover { background: var(--soft); }
+    button.primary {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    button.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .station-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .q-block {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .audio-player {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+    }
+
+    .audio-player input[type="range"] {
+      flex: 1 1 180px;
+      accent-color: var(--teal);
+    }
+
+    .audio-status {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .word-bank, .order-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: var(--card);
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-weight: 700;
+      min-height: 28px;
+    }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+
+    .cert {
+      border: 2px solid var(--green);
+      border-radius: 18px;
+      padding: 24px;
+      background: var(--card);
+      text-align: center;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--green);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-details { flex: 1 1 360px; }
+    .contact-details h3 { margin: 0 0 8px; color: var(--green); font-size: 24px; }
+    .contact-details a { color: var(--teal); word-break: break-all; }
+    .contact-details hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+
+    .qr-box {
+      text-align: center;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .qr-box img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 6px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    footer.legal-bar {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      font-size: 16px;
+      color: #7a7d7b;
+    }
+
+    .hidden { display: none; }
+    .teacher-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .teacher-table th, .teacher-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    .teacher-table th { background: var(--soft); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>الوحدة الأولى: أقاربي</h1>
+        <p>مراجعة تفاعلية للصف الثاني الابتدائي — إعداد وتحقق: بدور</p>
+      </div>
+      <div class="mode-switch">
+        <button id="btnStudent" class="active" onclick="setMode('student')">واجهة الطالب</button>
+        <button id="btnTeacher" onclick="setMode('teacher')">واجهة المعلم</button>
+      </div>
+    </header>
+
+    <!-- واجهة الطالب -->
+    <section id="studentView">
+      <div class="card">
+        <div class="station-tabs" id="stationTabs"></div>
+        <div id="stationContent"></div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:16px;">
+          <button onclick="prevStation()">المحطة السابقة</button>
+          <button class="primary" onclick="nextStation()">المحطة التالية</button>
+        </div>
+      </div>
+
+      <div class="cert" id="certificateBox">
+        <h2>شهادة إتمام المراجعة</h2>
+        <p>أحسنت يا بطل على إتمامك مراجعة الوحدة الأولى: أقاربي.</p>
+        <p id="certStats">النتيجة: 0 / 0 — النجوم: ⭐</p>
+        <p id="certSkills" class="audio-status"></p>
+        <div style="margin-top:12px;">
+          <input id="studentNameInput" type="text" placeholder="اكتب اسم الطالب هنا" style="font-family:'Amiri',serif; font-size:18px; padding:8px 12px; border-radius:10px; border:1px solid var(--border);" />
+          <button onclick="updateCertificateName()">تحديث الاسم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- واجهة المعلم -->
+    <section id="teacherView" class="hidden">
+      <div class="card">
+        <h2>لوحة المتابعة والصوتيات</h2>
+        <p class="audio-status">يمكنكِ رفع ملف احتياطي محلي لأي مقطع في حال تعذّر تحميله من المجلد، دون عرض أسماء الملفات في واجهة العرض.</p>
+        <div id="teacherAudioList"></div>
+      </div>
+
+      <div class="card">
+        <h2>مفاتيح الإجابات وملخص المهارات</h2>
+        <table class="teacher-table">
+          <thead>
+            <tr>
+              <th>المحطة</th>
+              <th>المهارة</th>
+              <th>الإجابة المعتمدة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>الاستماع والتحدث</td><td>الأسرة عند الجدة / سالم / السرور والمحبة / ترتيب متكافئ</td></tr>
+            <tr><td>2</td><td>القراءة والثروة اللغوية</td><td>الضيوف = الزوار / السرور = الحزن / تبادل = فعل</td></tr>
+            <tr><td>3</td><td>الظواهر الإملائية (صوتي)</td><td>لام قمرية وشمسية / نهايات (ة، ت، هـ) / تنوين (فتح، ضم، كسر)</td></tr>
+            <tr><td>4</td><td>التراكيب والأساليب</td><td>دخول «إنّ» على الجملة الاسمية / مطابقة الفعل / «أُحِبُّ اللَّعِبَ مَعَ جَدَّتِي»</td></tr>
+            <tr><td>5</td><td>الإملاء والكتابة</td><td>ملف الكلمات + ملف الجمل (مع إخفاء أسماء الملفات)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- صندوق التواصل وQR -->
+    <section class="contact-box" aria-label="معلومات التواصل">
+      <div class="contact-details">
+        <h3>تم إعداد هذا العمل والتحقق منه من قِبل بدور محمد</h3>
+        <div>للتعديل أو الاستفسار، يسعدني تواصلكم عبر البريد الإلكتروني</div>
+        <div><a href="mailto:Budoorashamikh@gmail.com">Budoorashamikh@gmail.com</a></div>
+        <hr />
+        <div>للتسجيل في الدروس، يمكنكم زيارة صفحتي على منصة بريبيلي</div>
+        <div><a href="https://preply.com/en/?pref=MjM3MDcyMjE=&id=1778513170.943375&ep=w1" target="_blank" rel="noopener noreferrer">https://preply.com/en/?pref=MjM3MDcyMjE=&amp;id=1778513170.943375&amp;ep=w1</a></div>
+      </div>
+      <div class="qr-box">
+        <img src="./preply-qr.png" alt="رمز الاستجابة السريعة لمنصة بريبيلي" onerror="this.style.opacity='0.35';" />
+        <div class="audio-status">امسح الرمز للانتقال إلى Preply</div>
+      </div>
+    </section>
+
+    <footer class="legal-bar">
+      <span>© بدورة 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    // مسارات الصوت الأساسية (تدعم .mp3 و .m4a تلقائيًا)
+    const AUDIO_KEYS = {
+      listening: ["audio/listening-unit1-v2.mp3", "audio/listening-unit1-v2.m4a"],
+      dictation_words: ["audio/dictation-words-unit1.mp3", "audio/dictation-words-unit1.m4a"],
+      dictation_sentence: ["audio/dictation-sentence-unit1.mp3", "audio/dictation-sentence-unit1.m4a"],
+      lam_jaddah: ["audio/lam-aljaddah.mp3", "audio/lam-aljaddah.m4a"],
+      lam_maktabah: ["audio/lam-almaktabah.mp3", "audio/lam-almaktabah.m4a"],
+      lam_tamr: ["audio/lam-altamr.mp3", "audio/lam-altamr.m4a"],
+      lam_duyoof: ["audio/lam-alduyoof.mp3", "audio/lam-alduyoof.m4a"],
+      lam_rahim: ["audio/lam-alrahim.mp3", "audio/lam-alrahim.m4a"],
+      end_madrasah: ["audio/end-madrasah.mp3", "audio/end-madrasah.m4a"],
+      end_ukht: ["audio/end-ukht.mp3", "audio/end-ukht.m4a"],
+      end_baytuhu: ["audio/end-baytuhu.mp3", "audio/end-baytuhu.m4a"],
+      tanween_qalaman: ["audio/tanween-qalaman.mp3", "audio/tanween-qalaman.m4a"],
+      tanween_ammin: ["audio/tanween-ammin.mp3", "audio/tanween-ammin.m4a"],
+      tanween_akhun: ["audio/tanween-akhun.mp3", "audio/tanween-akhun.m4a"]
+    };
+
+    const AUDIO_LABELS_INTERNAL = {
+      listening: "نص الاستماع",
+      dictation_words: "إملاء الكلمات",
+      dictation_sentence: "إملاء الجمل",
+      lam_jaddah: "صوت فرز ١",
+      lam_maktabah: "صوت فرز ٢",
+      lam_tamr: "صوت فرز ٣",
+      lam_duyoof: "صوت فرز ٤",
+      lam_rahim: "صوت فرز ٥",
+      end_madrasah: "صوت نهاية ١",
+      end_ukht: "صوت نهاية ٢",
+      end_baytuhu: "صوت نهاية ٣",
+      tanween_qalaman: "صوت تنوين ١",
+      tanween_ammin: "صوت تنوين ٢",
+      tanween_akhun: "صوت تنوين ٣"
+    };
+
+    const localAudioOverrides = {};
+    const audioElements = {};
+    const answersState = {};
+    let currentStation = 0;
+
+    function normalizeArabic(str) {
+      return (str || "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getAudioElement(key) {
+      if (audioElements[key]) return audioElements[key];
+      const el = new Audio();
+      el.preload = "metadata";
+      audioElements[key] = el;
+
+      if (localAudioOverrides[key]) {
+        el.src = localAudioOverrides[key];
+        return el;
+      }
+
+      const candidates = AUDIO_KEYS[key] || [];
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) return;
+        el.src = candidates[idx++];
+      };
+      el.addEventListener("error", tryNext);
+      tryNext();
+      return el;
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function renderAudioPlayer(key, labelText) {
+      const id = `player_${key}`;
+      setTimeout(() => {
+        const el = getAudioElement(key);
+        const btn = document.getElementById(`${id}_btn`);
+        const seek = document.getElementById(`${id}_seek`);
+        const time = document.getElementById(`${id}_time`);
+        const status = document.getElementById(`${id}_status`);
+        if (!btn || !seek || !time || !status) return;
+
+        el.onloadedmetadata = () => {
+          seek.max = el.duration || 0;
+          time.textContent = `${formatTime(el.currentTime)} / ${formatTime(el.duration)}`;
+          status.textContent = "الصوت جاهز";
+        };
+        el.ontimeupdate = () => {
+          seek.value = el.currentTime;
+          time.textContent = `${formatTime(el.currentTime)} / ${formatTime(el.duration)}`;
+        };
+        el.onended = () => {
+          btn.textContent = "تشغيل";
+        };
+        el.onerror = () => {
+          status.textContent = "لم يُضف صوت بعد";
+        };
+
+        btn.onclick = () => {
+          if (el.paused) {
+            Object.values(audioElements).forEach(a => { if (a !== el) a.pause(); });
+            el.play().then(() => {
+              btn.textContent = "إيقاف مؤقت";
+              status.textContent = "يتم التشغيل";
+            }).catch(() => {
+              status.textContent = "لم يُضف صوت بعد";
+            });
+          } else {
+            el.pause();
+            btn.textContent = "استكمال";
+            status.textContent = "متوقف مؤقتًا";
+          }
+        };
+
+        seek.oninput = () => {
+          el.currentTime = Number(seek.value);
+        };
+      }, 0);
+
+      return `
+        <div class="audio-player" id="${id}">
+          <strong>${labelText}:</strong>
+          <button type="button" id="${id}_btn">تشغيل</button>
+          <input type="range" id="${id}_seek" min="0" max="100" value="0" step="0.1" aria-label="${labelText}" />
+          <span id="${id}_time" class="audio-status">0:00 / 0:00</span>
+          <span id="${id}_status" class="audio-status">جاهز</span>
+        </div>
+      `;
+    }
+
+    const STATIONS = [
+      {
+        title: "المحطة 1: الاستماع والتحدث",
+        blocks: [
+          {
+            id: "s1_audio",
+            type: "audio_mcq",
+            audioKey: "listening",
+            audioLabel: "استمع إلى النص",
+            question: "أين اجتمعت الأسرة؟",
+            options: ["عند الجدة", "في السوق", "في المدرسة"],
+            correct: "عند الجدة"
+          },
+          {
+            id: "s1_q2",
+            type: "mcq",
+            question: "ما الشعور الذي ظهر على الجميع عند اجتماع الأسرة؟",
+            options: ["السرور والمحبة", "الغضب", "الخوف"],
+            correct: "السرور والمحبة"
+          },
+          {
+            id: "s1_q3",
+            type: "mcq",
+            question: "من قدّم القهوة والتمر للضيوف؟",
+            options: ["سالم", "الجدة", "أحمد"],
+            correct: "سالم"
+          },
+          {
+            id: "s1_order",
+            type: "order",
+            question: "رتّب الكلمات لتكوّن جملة صحيحة:",
+            words: ["سالمٌ", "قهوةً", "قدّمَ", "وتمرًا"],
+            accepted: ["قدم سالم قهوة وتمرا", "سالم قدم قهوة وتمرا"]
+          }
+        ]
+      },
+      {
+        title: "المحطة 2: القراءة والثروة اللغوية",
+        blocks: [
+          { id: "s2_m1", type: "mcq", question: "ما معنى كلمة «الضيوف»؟", options: ["الزوار", "الجيران", "الأشجار"], correct: "الزوار" },
+          { id: "s2_m2", type: "mcq", question: "ما ضد كلمة «السرور»؟", options: ["الحزن", "الفرح", "الهدوء"], correct: "الحزن" },
+          { id: "s2_m3", type: "mcq", question: "ما نوع كلمة «تبادل»؟", options: ["فعل", "اسم", "حرف"], correct: "فعل" }
+        ]
+      },
+      {
+        title: "المحطة 3: الظواهر الإملائية (صوتي)",
+        blocks: [
+          {
+            id: "s3_sort",
+            type: "voice_sort",
+            question: "استمع إلى كل زر صوتي ثم اختر نوع اللام (بدون إظهار الكلمات):",
+            items: [
+              { key: "lam_jaddah", label: "صوت ١", answer: "قمرية" },
+              { key: "lam_maktabah", label: "صوت ٢", answer: "قمرية" },
+              { key: "lam_tamr", label: "صوت ٣", answer: "شمسية" },
+              { key: "lam_duyoof", label: "صوت ٤", answer: "شمسية" },
+              { key: "lam_rahim", label: "صوت ٥", answer: "شمسية" }
+            ]
+          },
+          {
+            id: "s3_end",
+            type: "voice_choice",
+            question: "استمع إلى كل زر صوتي ثم اختر نهاية الكلمة المناسبة:",
+            choices: ["ة", "ت", "هـ"],
+            items: [
+              { key: "end_madrasah", label: "صوت نهاية ١", answer: "ة" },
+              { key: "end_ukht", label: "صوت نهاية ٢", answer: "ت" },
+              { key: "end_baytuhu", label: "صوت نهاية ٣", answer: "هـ" }
+            ]
+          },
+          {
+            id: "s3_tanween",
+            type: "voice_choice",
+            question: "استمع إلى كل زر صوتي ثم اختر نوع التنوين:",
+            choices: ["فتح", "ضم", "كسر"],
+            items: [
+              { key: "tanween_qalaman", label: "صوت تنوين ١", answer: "فتح" },
+              { key: "tanween_ammin", label: "صوت تنوين ٢", answer: "كسر" },
+              { key: "tanween_akhun", label: "صوت تنوين ٣", answer: "ضم" }
+            ]
+          }
+        ]
+      },
+      {
+        title: "المحطة 4: التراكيب والأساليب",
+        blocks: [
+          {
+            id: "s4_inna",
+            type: "mcq",
+            question: "اختر الجملة التي يصح معها دخول «إنّ»:",
+            options: ["... الجدة حنونة.", "... يزور سالم عمه.", "... يلعب الولد في البيت."],
+            correct: "... الجدة حنونة."
+          },
+          {
+            id: "s4_verb",
+            type: "mcq",
+            question: "«... العمّ على الأسرة.» اختر الفعل المناسب:",
+            options: ["سلّمَ", "سلّمتْ"],
+            correct: "سلّمَ"
+          },
+          {
+            id: "s4_order_love",
+            type: "order",
+            question: "رتّب الكلمات لتكوّن الجملة:",
+            words: ["معَ", "اللّعبَ", "جدّتي", "أُحبّ"],
+            accepted: ["احب اللعب مع جدتي"]
+          }
+        ]
+      },
+      {
+        title: "المحطة 5: الإملاء والكتابة",
+        blocks: [
+          {
+            id: "s5_words",
+            type: "dictation",
+            audioKey: "dictation_words",
+            label: "إملاء الكلمات",
+            prompt: "استمع إلى الكلمات ثم اكتبها هنا:",
+            sampleHint: "الكلمات الأساسية والإضافية"
+          },
+          {
+            id: "s5_sentence",
+            type: "dictation",
+            audioKey: "dictation_sentence",
+            label: "إملاء الجمل",
+            prompt: "استمع إلى الجملة ثم اكتبها هنا:",
+            sampleHint: "الجمل الأساسية والإضافية"
+          }
+        ]
+      }
+    ];
+
+    function renderStationTabs() {
+      const tabs = document.getElementById("stationTabs");
+      tabs.innerHTML = STATIONS.map((st, i) => `
+        <button class="${i === currentStation ? "active" : ""}" onclick="goStation(${i})">${i + 1}</button>
+      `).join("");
+    }
+
+    function renderStation() {
+      renderStationTabs();
+      const st = STATIONS[currentStation];
+      const box = document.getElementById("stationContent");
+      let html = `<h2>${st.title}</h2>`;
+
+      st.blocks.forEach(b => {
+        html += `<div class="q-block"><div class="q-title">${b.question || b.prompt}</div>`;
+
+        if (b.type === "audio_mcq") {
+          html += renderAudioPlayer(b.audioKey, b.audioLabel);
+          html += renderOptions(b.id, b.options, b.correct);
+        } else if (b.type === "mcq") {
+          html += renderOptions(b.id, b.options, b.correct);
+        } else if (b.type === "order") {
+          const state = answersState[b.id] || { picked: [], done: false };
+          const remaining = b.words.filter((w, idx) => !state.picked.includes(idx));
+          html += `<div class="order-zone">${state.picked.map(idx => `<button onclick="unpickOrder('${b.id}', ${idx})">${b.words[idx]}</button>`).join("")}</div>`;
+          html += `<div class="word-bank">${remaining.map(w => {
+            const idx = b.words.indexOf(w);
+            return `<button onclick="pickOrder('${b.id}', ${idx})">${w}</button>`;
+          }).join("")}</div>`;
+          html += `<button onclick="checkOrder('${b.id}')">تحقق</button> <button onclick="resetOrder('${b.id}')">مسح</button>`;
+          html += `<div class="feedback" id="fb_${b.id}">${state.feedback || ""}</div>`;
+        } else if (b.type === "voice_sort" || b.type === "voice_choice") {
+          const choices = b.type === "voice_sort" ? ["شمسية", "قمرية"] : b.choices;
+          html += `<div class="grid-3">`;
+          b.items.forEach((it, idx) => {
+            const itemId = `${b.id}_${idx}`;
+            const val = answersState[itemId]?.value || "";
+            const ok = answersState[itemId]?.ok;
+            html += `
+              <div class="mini-box">
+                ${renderAudioPlayer(it.key, it.label)}
+                <div class="options">
+                  ${choices.map(c => `<button class="${val === c ? "active" : ""}" onclick="checkVoiceItem('${itemId}', '${c}', '${it.answer}')">${c}</button>`).join("")}
+                </div>
+                <div class="feedback ${ok === true ? "ok" : ok === false ? "err" : ""}">${ok === true ? "أحسنت" : ok === false ? "أعد المحاولة" : ""}</div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (b.type === "dictation") {
+          html += renderAudioPlayer(b.audioKey, b.label);
+          const saved = answersState[b.id]?.value || "";
+          html += `<textarea rows="2" style="width:100%; font-family:'Amiri',serif; font-size:20px; border-radius:12px; border:1px solid var(--border); padding:10px;" oninput="saveDictation('${b.id}', this.value)" placeholder="اكتب هنا...">${saved}</textarea>`;
+          html += `<div class="feedback ok">${saved ? "تم حفظ كتابتك" : ""}</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      box.innerHTML = html;
+      updateCertificate();
+    }
+
+    function renderOptions(id, options, correct) {
+      const state = answersState[id] || {};
+      const fbClass = state.ok === true ? "ok" : state.ok === false ? "err" : "";
+      const fbText = state.ok === true ? "أحسنت! إجابة صحيحة." : state.ok === false ? "حاول مرة أخرى." : "";
+      return `
+        <div class="options">
+          ${options.map(opt => `<button class="${state.value === opt ? "active" : ""}" onclick="checkMcq('${id}', '${opt.replace(/'/g, "\\'")}', '${correct.replace(/'/g, "\\'")}')">${opt}</button>`).join("")}
+        </div>
+        <div class="feedback ${fbClass}">${fbText}</div>
+      `;
+    }
+
+    function checkMcq(id, value, correct) {
+      answersState[id] = { value, ok: value === correct };
+      renderStation();
+    }
+
+    function pickOrder(id, idx) {
+      const st = answersState[id] || { picked: [] };
+      if (!st.picked.includes(idx)) st.picked.push(idx);
+      answersState[id] = st;
+      renderStation();
+    }
+
+    function unpickOrder(id, idx) {
+      const st = answersState[id] || { picked: [] };
+      st.picked = st.picked.filter(x => x !== idx);
+      answersState[id] = st;
+      renderStation();
+    }
+
+    function resetOrder(id) {
+      answersState[id] = { picked: [], feedback: "" };
+      renderStation();
+    }
+
+    function checkOrder(id) {
+      const block = STATIONS.flatMap(s => s.blocks).find(b => b.id === id);
+      const st = answersState[id] || { picked: [] };
+      const joined = normalizeArabic(st.picked.map(i => block.words[i]).join(" "));
+      const ok = block.accepted.map(normalizeArabic).includes(joined);
+      st.ok = ok;
+      st.feedback = ok ? "أحسنت! ترتيب صحيح." : "جرّب ترتيبًا آخر.";
+      answersState[id] = st;
+      renderStation();
+    }
+
+    function checkVoiceItem(itemId, value, answer) {
+      answersState[itemId] = { value, ok: value === answer };
+      renderStation();
+    }
+
+    function saveDictation(id, value) {
+      answersState[id] = { value, ok: value.trim().length > 0 };
+      updateCertificate();
+    }
+
+    function updateCertificate() {
+      const entries = Object.values(answersState);
+      const total = entries.length;
+      const correct = entries.filter(e => e.ok).length;
+      const stars = total === 0 ? "⭐" : correct / total >= 0.8 ? "⭐⭐⭐" : correct / total >= 0.5 ? "⭐⭐" : "⭐";
+      document.getElementById("certStats").textContent = `النتيجة: ${correct} / ${total} — النجوم: ${stars}`;
+    }
+
+    function updateCertificateName() {
+      const name = document.getElementById("studentNameInput").value.trim();
+      const base = name ? `أحسنت يا ${name} على إتمامك مراجعة الوحدة الأولى: أقاربي.` : "أحسنت يا بطل على إتمامك مراجعة الوحدة الأولى: أقاربي.";
+      document.querySelector("#certificateBox p").textContent = base;
+    }
+
+    function goStation(i) { currentStation = i; renderStation(); }
+    function prevStation() { if (currentStation > 0) { currentStation--; renderStation(); } }
+    function nextStation() { if (currentStation < STATIONS.length - 1) { currentStation++; renderStation(); } }
+
+    function setMode(mode) {
+      const isStudent = mode === "student";
+      document.getElementById("studentView").classList.toggle("hidden", !isStudent);
+      document.getElementById("teacherView").classList.toggle("hidden", isStudent);
+      document.getElementById("btnStudent").classList.toggle("active", isStudent);
+      document.getElementById("btnTeacher").classList.toggle("active", !isStudent);
+      if (!isStudent) renderTeacherAudioList();
+    }
+
+    function renderTeacherAudioList() {
+      const box = document.getElementById("teacherAudioList");
+      box.innerHTML = Object.keys(AUDIO_KEYS).map(key => `
+        <div class="audio-player">
+          <strong>${AUDIO_LABELS_INTERNAL[key] || key}</strong>
+          <span class="audio-status">مرتبط بمجلد الصوت</span>
+          <input type="file" accept="audio/*" onchange="overrideAudio('${key}', this)" />
+        </div>
+      `).join("");
+    }
+
+    function overrideAudio(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      localAudioOverrides[key] = url;
+      const el = getAudioElement(key);
+      el.src = url;
+    }
+
+    renderStation();
+  </script>
+</body>
+</html>
