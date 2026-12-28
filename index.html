@@ -101,6 +101,14 @@
       box-shadow: 0 4px 18px rgba(35, 48, 41, 0.04);
     }
 
+    .story-box {
+      background: #fffaf0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
     .station-pills {
       display: flex;
       flex-wrap: wrap;
@@ -245,6 +253,10 @@
       font-family: "Amiri", serif;
       font-size: 18px;
     }
+    .unit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
     .unit-btn.active {
       background: var(--teal);
       color: #fff;
@@ -310,7 +322,7 @@
     </div>
     <div class="brand-title">
       <div>
-        <h1>مراجعة الوحدة الأولى: أقاربي</h1>
+        <h1 id="headerTitle">مراجعة الوحدة الأولى: أقاربي</h1>
         <small>لغتي — الصف الثاني الابتدائي</small>
       </div>
       <span class="dot"></span>
@@ -320,8 +332,8 @@
   <main id="mainLayout" class="layout single">
     <!-- الرئيسية -->
     <section id="page-home" class="panel">
-      <h2>أهلًا بك في مراجعة الوحدة الأولى: أقاربي</h2>
-      <p class="muted"></p>
+      <h2 id="homeTitle">أهلًا بك في مراجعة الوحدة الأولى: أقاربي</h2>
+      <p class="muted" id="homeSub">اختر الوحدة من واجهة الطالب أو ابدأ مباشرة.</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
         <button class="action teal" onclick="switchPage('student')">ابدأ مراجعة الطالب</button>
         <button class="action orange" onclick="switchPage('teacher')">افتح واجهة المعلم</button>
@@ -331,6 +343,7 @@
 
     <!-- واجهة الطالب -->
     <section id="page-student" class="panel hidden">
+      <div id="unitStoryBox" class="story-box"></div>
       <div class="station-pills" id="stationPills"></div>
       <div id="stationBody"></div>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:16px;">
@@ -342,8 +355,8 @@
     <!-- الشريط الجانبي (يظهر في واجهة الطالب فقط) -->
     <aside id="sidebarUnits" class="sidebar-card hidden">
       <h3 style="margin:0 0 12px;">وحدات المنهج</h3>
-      <button class="unit-btn active"><span>01. أقاربي</span><span class="badge">فعال</span></button>
-      <button class="unit-btn" disabled><span>02. أصدقائي وجيراني</span><span class="badge">قريبًا</span></button>
+      <button id="unitBtn-u1" class="unit-btn active" onclick="selectUnit('u1')"><span>01. أقاربي</span><span class="badge">فعال</span></button>
+      <button id="unitBtn-u2" class="unit-btn" onclick="selectUnit('u2')"><span>02. أصدقائي وجيراني</span><span class="badge">فعال</span></button>
       <button class="unit-btn" disabled><span>03. وطني السعودية</span><span class="badge">قريبًا</span></button>
       <button class="unit-btn" disabled><span>04. الصحة والغذاء</span><span class="badge">قريبًا</span></button>
       <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;" />
@@ -382,7 +395,8 @@
       <p>للتعديل أو الاستفسار، يسعدني تواصلكم عبر البريد الإلكتروني: <a href="mailto:Budoorashamikh@gmail.com">Budoorashamikh@gmail.com</a></p>
       <p>للتسجيل في الدروس، يمكنكم زيارة صفحتي على منصة بريبيلي: <a href="https://preply.com/en/?pref=MjM3MDcyMjE=&id=1778513170.943375&ep=w1" target="_blank" rel="noopener noreferrer">رابط Preply</a></p>
       <div class="qr-box">
-      <img src="./preply-qr.png" alt="رمز الاستجابة السريعة لمنصة بريبيلي" onerror="this.style.opacity='0.35';" />        <div class="muted">امسح الرمز للانتقال إلى Preply</div>
+        <img src="./preply-qr.png" alt="رمز الاستجابة السريعة لمنصة بريبيلي" onerror="this.style.opacity='0.35';" />
+        <div class="muted">امسح الرمز للانتقال إلى Preply</div>
       </div>
     </section>
   </main>
@@ -390,38 +404,72 @@
   <button class="credits-trigger" onclick="switchPage('credits')">© بدورة 2026</button>
 
   <script>
-const AUDIO_MAP = {
-  listening: ["audio/listening-unit1-v2.mp3.m4a", "listening-unit1-v2.mp3.m4a", "audio/listening-unit1-v2.mp3", "audio/listening-unit1-v2.m4a"],
-  dictation_words: ["audio/dictation-words-unit1.mp3.m4a", "dictation-words-unit1.mp3.m4a", "audio/dictation-words-unit1.mp3", "audio/dictation-words-unit1.m4a"],
-  dictation_sentence: ["audio/dictation-sentence-unit1.mp3.m4a", "dictation-sentence-unit1.mp3.m4a", "audio/dictation-sentence-unit1.mp3", "audio/dictation-sentence-unit1.m4a"],
-  lam_jaddah: ["audio/lam-aljaddah.mp3.m4a", "lam-aljaddah.mp3.m4a", "audio/lam-aljaddah.mp3", "audio/lam-aljaddah.m4a"],
-  lam_maktabah: ["audio/lam-almaktabah.mp3.m4a", "lam-almaktabah.mp3.m4a", "audio/lam-almaktabah.mp3", "audio/lam-almaktabah.m4a"],
-  lam_tamr: ["audio/lam-altamr.mp3.m4a", "lam-altamr.mp3.m4a", "audio/lam-altamr.mp3", "audio/lam-altamr.m4a"],
-  lam_duyoof: ["audio/lam-alduyoof.mp3.m4a", "lam-alduyoof.mp3.m4a", "audio/lam-alduyoof.mp3", "audio/lam-alduyoof.m4a"],
-  lam_rahim: ["audio/lam-alrahim.mp3.m4a", "lam-alrahim.mp3.m4a", "audio/lam-alrahim.mp3", "audio/lam-alrahim.m4a"],
-  end_madrasah: ["audio/end-madrasah.mp3.m4a", "end-madrasah.mp3.m4a", "audio/end-madrasah.mp3", "audio/end-madrasah.m4a"],
-  end_ukht: ["audio/end-ukht.mp3.m4a", "end-ukht.mp3.m4a", "audio/end-ukht.mp3", "audio/end-ukht.m4a"],
-  end_baytuhu: ["audio/end-baytuhu.mp3.m4a", "end-baytuhu.mp3.m4a", "audio/end-baytuhu.mp3", "audio/end-baytuhu.m4a"],
-  tanween_qalaman: ["audio/tanween-qalaman.mp3.m4a", "tanween-qalaman.mp3.m4a", "audio/tanween-qalaman.mp3", "audio/tanween-qalaman.m4a"],
-  tanween_ammin: ["audio/tanween-ammin.mp3.m4a", "tanween-ammin.mp3.m4a", "audio/tanween-ammin.mp3", "audio/tanween-ammin.m4a"],
-  tanween_akhun: ["audio/tanween-akhun.mp3.m4a", "tanween-akhun.mp3.m4a", "audio/tanween-akhun.mp3", "audio/tanween-akhun.m4a"]
-};
+    const AUDIO_MAP = {
+      // الوحدة الأولى (محفوظة كما هي)
+      listening: ["audio/listening-unit1-v2.mp3.m4a", "listening-unit1-v2.mp3.m4a", "audio/listening-unit1-v2.mp3", "audio/listening-unit1-v2.mp3.m4a"],
+      dictation_words: ["audio/dictation-words-unit1.mp3.m4a", "dictation-words-unit1.mp3.m4a", "audio/dictation-words-unit1.mp3", "audio/dictation-words-unit1.mp3.m4a"],
+      dictation_sentence: ["audio/dictation-sentence-unit1.mp3.m4a", "dictation-sentence-unit1.mp3.m4a", "audio/dictation-sentence-unit1.mp3", "audio/dictation-sentence-unit1.mp3.m4a"],
+      lam_jaddah: ["audio/lam-aljaddah.mp3.m4a", "lam-aljaddah.mp3.m4a", "audio/lam-aljaddah.mp3", "audio/lam-aljaddah.mp3.m4a"],
+      lam_maktabah: ["audio/lam-almaktabah.mp3.m4a", "lam-almaktabah.mp3.m4a", "audio/lam-almaktabah.mp3", "audio/lam-almaktabah.mp3.m4a"],
+      lam_tamr: ["audio/lam-altamr.mp3.m4a", "lam-altamr.mp3.m4a", "audio/lam-altamr.mp3", "audio/lam-altamr.mp3.m4a"],
+      lam_duyoof: ["audio/lam-alduyoof.mp3.m4a", "lam-alduyoof.mp3.m4a", "audio/lam-alduyoof.mp3", "audio/lam-alduyoof.mp3.m4a"],
+      lam_rahim: ["audio/lam-alrahim.mp3.m4a", "lam-alrahim.mp3.m4a", "audio/lam-alrahim.mp3", "audio/lam-alrahim.mp3.m4a"],
+      end_madrasah: ["audio/end-madrasah.mp3.m4a", "end-madrasah.mp3.m4a", "audio/end-madrasah.mp3", "audio/end-madrasah.mp3.m4a"],
+      end_ukht: ["audio/end-ukht.mp3.m4a", "end-ukht.mp3.m4a", "audio/end-ukht.mp3", "audio/end-ukht.mp3.m4a"],
+      end_baytuhu: ["audio/end-baytuhu.mp3.m4a", "end-baytuhu.mp3.m4a", "audio/end-baytuhu.mp3", "audio/end-baytuhu.mp3.m4a"],
+      tanween_qalaman: ["audio/tanween-qalaman.mp3.m4a", "tanween-qalaman.mp3.m4a", "audio/tanween-qalaman.mp3", "audio/tanween-qalaman.mp3.m4a"],
+      tanween_ammin: ["audio/tanween-ammin.mp3.m4a", "tanween-ammin.mp3.m4a", "audio/tanween-ammin.mp3", "audio/tanween-ammin.mp3.m4a"],
+      tanween_akhun: ["audio/tanween-akhun.mp3.m4a", "tanween-akhun.mp3.m4a", "audio/tanween-akhun.mp3", "audio/tanween-akhun.mp3.m4a"],
+
+      // الوحدة الثانية (أصدقائي وجيراني - .mp3)
+      u2_listening: ["./audio/listening-unit2.mp3", "audio/listening-unit2.mp3"],
+      u2_dictation_words: ["./audio/dictation-words-unit2.mp3", "audio/dictation-words-unit2.mp3"],
+      u2_dictation_sentence: ["./audio/dictation-sentence-unit2.mp3", "audio/dictation-sentence-unit2.mp3"],
+      u2_lam_altareeq: ["./audio/lam-altareeq.mp3", "audio/lam-altareeq.mp3"],
+      u2_lam_alnajm: ["./audio/lam-alnajm.mp3", "audio/lam-alnajm.mp3"],
+      u2_lam_alsalam: ["./audio/lam-alsalam.mp3", "audio/lam-alsalam.mp3"],
+      u2_lam_albustan: ["./audio/lam-albustan.mp3", "audio/lam-albustan.mp3"],
+      u2_lam_alhawa: ["./audio/lam-alhawa.mp3", "audio/lam-alhawa.mp3"],
+      u2_lam_alkitab: ["./audio/lam-alkitab.mp3", "audio/lam-alkitab.mp3"],
+      u2_shaddah_muallim: ["./audio/shaddah-muallim.mp3", "audio/shaddah-muallim.mp3"],
+      u2_shaddah_sayyarah: ["./audio/shaddah-sayyarah.mp3", "audio/shaddah-sayyarah.mp3"],
+      u2_shaddah_yurabbi: ["./audio/shaddah-yurabbi.mp3", "audio/shaddah-yurabbi.mp3"],
+      u2_tanween_bayt: ["./audio/tanween-bayt.mp3", "audio/tanween-bayt.mp3"],
+      u2_tanween_hadiyyah: ["./audio/tanween-hadiyyah.mp3", "audio/tanween-hadiyyah.mp3"],
+      u2_tanween_malab: ["./audio/tanween-malab.mp3", "audio/tanween-malab.mp3"]
+    };
 
     const AUDIO_LABELS = {
-      listening: "نص الاستماع",
-      dictation_words: "إملاء الكلمات",
-      dictation_sentence: "إملاء الجمل",
-      lam_jaddah: "صوت فرز ١",
-      lam_maktabah: "صوت فرز ٢",
-      lam_tamr: "صوت فرز ٣",
-      lam_duyoof: "صوت فرز ٤",
-      lam_rahim: "صوت فرز ٥",
-      end_madrasah: "صوت نهاية ١",
-      end_ukht: "صوت نهاية ٢",
-      end_baytuhu: "صوت نهاية ٣",
-      tanween_qalaman: "صوت تنوين ١",
-      tanween_ammin: "صوت تنوين ٢",
-      tanween_akhun: "صوت تنوين ٣"
+      listening: "و1 — نص الاستماع",
+      dictation_words: "و1 — إملاء الكلمات",
+      dictation_sentence: "و1 — إملاء الجمل",
+      lam_jaddah: "و1 — صوت فرز ١",
+      lam_maktabah: "و1 — صوت فرز ٢",
+      lam_tamr: "و1 — صوت فرز ٣",
+      lam_duyoof: "و1 — صوت فرز ٤",
+      lam_rahim: "و1 — صوت فرز ٥",
+      end_madrasah: "و1 — صوت نهاية ١",
+      end_ukht: "و1 — صوت نهاية ٢",
+      end_baytuhu: "و1 — صوت نهاية ٣",
+      tanween_qalaman: "و1 — صوت تنوين ١",
+      tanween_ammin: "و1 — صوت تنوين ٢",
+      tanween_akhun: "و1 — صوت تنوين ٣",
+
+      u2_listening: "و2 — نص الاستماع",
+      u2_dictation_words: "و2 — إملاء الكلمات",
+      u2_dictation_sentence: "و2 — إملاء الجمل",
+      u2_lam_altareeq: "و2 — لام ١",
+      u2_lam_alnajm: "و2 — لام ٢",
+      u2_lam_alsalam: "و2 — لام ٣",
+      u2_lam_albustan: "و2 — لام ٤",
+      u2_lam_alhawa: "و2 — لام ٥",
+      u2_lam_alkitab: "و2 — لام ٦",
+      u2_shaddah_muallim: "و2 — تشديد ١",
+      u2_shaddah_sayyarah: "و2 — تشديد ٢",
+      u2_shaddah_yurabbi: "و2 — تشديد ٣",
+      u2_tanween_bayt: "و2 — تنوين ١",
+      u2_tanween_hadiyyah: "و2 — تنوين ٢",
+      u2_tanween_malab: "و2 — تنوين ٣"
     };
 
     function shuffle(arr) {
@@ -442,91 +490,204 @@ const AUDIO_MAP = {
         .trim();
     }
 
-    const STATIONS = [
-      {
-        title: "المحطة 1: الاستماع والتحدث",
-        blocks: [
-          { id: "s1_a", type: "audio_mcq", audioKey: "listening", q: "أين اجتمعت الأسرة؟", opts: ["عند الجدة", "في السوق", "في المدرسة"], ans: "عند الجدة" },
-          { id: "s1_b", type: "mcq", q: "ما الشعور الذي ظهر على الجميع عند اجتماع الأسرة؟", opts: ["السرور والمحبة", "الغضب", "الخوف"], ans: "السرور والمحبة" },
-          { id: "s1_c", type: "mcq", q: "من قدّم القهوة والتمر للضيوف؟", opts: ["سالم", "الجدة", "أحمد"], ans: "سالم" },
-          { id: "s1_d", type: "order", q: "رتّب الكلمات لتكوّن جملة صحيحة:", words: ["سالمٌ", "قهوةً", "قدّمَ", "وتمرًا"], accepted: ["قدم سالم قهوة وتمرا", "سالم قدم قهوة وتمرا"] }
-        ]
-      },
-      {
-        title: "المحطة 2: القراءة والثروة اللغوية",
-        blocks: [
-          { id: "s2_a", type: "mcq", q: "ما معنى كلمة «الضيوف»؟", opts: ["الزوار", "الجيران", "الأشجار"], ans: "الزوار" },
-          { id: "s2_b", type: "mcq", q: "ما ضد كلمة «السرور»؟", opts: ["الحزن", "الفرح", "الهدوء"], ans: "الحزن" },
-          { id: "s2_c", type: "mcq", q: "ما نوع كلمة «تبادل»؟", opts: ["فعل", "اسم", "حرف"], ans: "فعل" }
-        ]
-      },
-      {
-        title: "المحطة 3: الظواهر الإملائية (صوتي)",
-        blocks: [
+    const UNITS = {
+      u1: {
+        id: "u1",
+        title: "مراجعة الوحدة الأولى: أقاربي",
+        certLabel: "مراجعة الوحدة الأولى: أقاربي",
+        storyTitle: "نص البداية — الوحدة الأولى",
+        storyText: "فِي يَوْمِ الْجُمُعَةِ، اجْتَمَعَتِ الْأُسْرَةُ عِنْدَ الْجَدَّةِ. قَدَّمَ سَالِمٌ قَهْوَةً وَتَمْرًا لِلضُّيُوفِ، وَتَبَادَلَ الْجَمِيعُ أَحَادِيثَ الْمَحَبَّةِ وَالسُّرُورِ.",
+        stations: [
           {
-            id: "s3_lam", type: "voice_grid", q: "استمع لكل زر ثم اختر نوع اللام:", choices: ["شمسية", "قمرية"],
-            items: [
-              { key: "lam_jaddah", label: "صوت ١", ans: "قمرية" },
-              { key: "lam_maktabah", label: "صوت ٢", ans: "قمرية" },
-              { key: "lam_tamr", label: "صوت ٣", ans: "شمسية" },
-              { key: "lam_duyoof", label: "صوت ٤", ans: "شمسية" },
-              { key: "lam_rahim", label: "صوت ٥", ans: "شمسية" }
+            title: "المحطة 1: الاستماع والتحدث",
+            blocks: [
+              { id: "s1_a", type: "audio_mcq", audioKey: "listening", q: "أين اجتمعت الأسرة؟", opts: ["عند الجدة", "في السوق", "في المدرسة"], ans: "عند الجدة" },
+              { id: "s1_b", type: "mcq", q: "ما الشعور الذي ظهر على الجميع عند اجتماع الأسرة؟", opts: ["السرور والمحبة", "الغضب", "الخوف"], ans: "السرور والمحبة" },
+              { id: "s1_c", type: "mcq", q: "من قدّم القهوة والتمر للضيوف؟", opts: ["سالم", "الجدة", "أحمد"], ans: "سالم" },
+              { id: "s1_d", type: "order", q: "رتّب الكلمات لتكوّن جملة صحيحة:", words: ["سالمٌ", "قهوةً", "قدّمَ", "وتمرًا"], accepted: ["قدم سالم قهوة وتمرا", "سالم قدم قهوة وتمرا"] }
             ]
           },
           {
-            id: "s3_end", type: "voice_grid", q: "استمع لكل زر ثم اختر نهاية الكلمة:", choices: ["ة", "ت", "هـ"],
-            items: [
-              { key: "end_madrasah", label: "صوت نهاية ١", ans: "ة" },
-              { key: "end_ukht", label: "صوت نهاية ٢", ans: "ت" },
-              { key: "end_baytuhu", label: "صوت نهاية ٣", ans: "هـ" }
+            title: "المحطة 2: القراءة والثروة اللغوية",
+            blocks: [
+              { id: "s2_a", type: "mcq", q: "ما معنى كلمة «الضيوف»؟", opts: ["الزوار", "الجيران", "الأشجار"], ans: "الزوار" },
+              { id: "s2_b", type: "mcq", q: "ما ضد كلمة «السرور»؟", opts: ["الحزن", "الفرح", "الهدوء"], ans: "الحزن" },
+              { id: "s2_c", type: "mcq", q: "ما نوع كلمة «تبادل»؟", opts: ["فعل", "اسم", "حرف"], ans: "فعل" }
             ]
           },
           {
-            id: "s3_tan", type: "voice_grid", q: "استمع لكل زر ثم اختر نوع التنوين:", choices: ["فتح", "ضم", "كسر"],
-            items: [
-              { key: "tanween_qalaman", label: "صوت تنوين ١", ans: "فتح" },
-              { key: "tanween_ammin", label: "صوت تنوين ٢", ans: "كسر" },
-              { key: "tanween_akhun", label: "صوت تنوين ٣", ans: "ضم" }
+            title: "المحطة 3: الظواهر الإملائية (صوتي)",
+            blocks: [
+              {
+                id: "s3_lam", type: "voice_grid", q: "استمع لكل زر ثم اختر نوع اللام:", choices: ["شمسية", "قمرية"],
+                items: [
+                  { key: "lam_jaddah", label: "صوت ١", ans: "قمرية" },
+                  { key: "lam_maktabah", label: "صوت ٢", ans: "قمرية" },
+                  { key: "lam_tamr", label: "صوت ٣", ans: "شمسية" },
+                  { key: "lam_duyoof", label: "صوت ٤", ans: "شمسية" },
+                  { key: "lam_rahim", label: "صوت ٥", ans: "شمسية" }
+                ]
+              },
+              {
+                id: "s3_end", type: "voice_grid", q: "استمع لكل زر ثم اختر نهاية الكلمة:", choices: ["ة", "ت", "هـ"],
+                items: [
+                  { key: "end_madrasah", label: "صوت نهاية ١", ans: "ة" },
+                  { key: "end_ukht", label: "صوت نهاية ٢", ans: "ت" },
+                  { key: "end_baytuhu", label: "صوت نهاية ٣", ans: "هـ" }
+                ]
+              },
+              {
+                id: "s3_tan", type: "voice_grid", q: "استمع لكل زر ثم اختر نوع التنوين:", choices: ["فتح", "ضم", "كسر"],
+                items: [
+                  { key: "tanween_qalaman", label: "صوت تنوين ١", ans: "فتح" },
+                  { key: "tanween_ammin", label: "صوت تنوين ٢", ans: "كسر" },
+                  { key: "tanween_akhun", label: "صوت تنوين ٣", ans: "ضم" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "المحطة 4: التراكيب والأساليب",
+            blocks: [
+              { id: "s4_a", type: "mcq", q: "اختر الجملة التي يصح معها دخول «إنّ»:", opts: ["... الجدة حنونة.", "... يزور سالم عمه.", "... يلعب الولد في البيت."], ans: "... الجدة حنونة." },
+              { id: "s4_b", type: "mcq", q: "«... العمّ على الأسرة.» اختر الفعل المناسب:", opts: ["سلّمَ", "سلّمتْ"], ans: "سلّمَ" },
+              {
+                id: "s4_c", type: "order", q: "رتّب الكلمات لتكوّن الجملة:",
+                words: ["معَ", "اللّعبَ", "جدّتي", "أُحبّ"],
+                accepted: ["احب اللعب مع جدتي", "مع جدتي احب اللعب"]
+              }
+            ]
+          },
+          {
+            title: "المحطة 5: الإملاء والكتابة (على الورقة)",
+            blocks: [
+              {
+                id: "s5_w", type: "self_dictation", audioKey: "dictation_words", label: "إملاء الكلمات",
+                q: "اكتب الكلمات على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
+                answerText: "التَّمْرُ — الْمَكْتَبَةُ — مَوَدَّةٌ — السُّرُورُ — قَهْوَةٌ"
+              },
+              {
+                id: "s5_s", type: "self_dictation", audioKey: "dictation_sentence", label: "إملاء الجمل",
+                q: "اكتب الجمل على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
+                answerText: "يَحْتَرِمُ الصَّغِيرُ الْكَبِيرَ. — زَارَ سَالِمٌ جَدَّتَهُ."
+              }
             ]
           }
         ]
       },
-      {
-        title: "المحطة 4: التراكيب والأساليب",
-        blocks: [
-          { id: "s4_a", type: "mcq", q: "اختر الجملة التي يصح معها دخول «إنّ»:", opts: ["... الجدة حنونة.", "... يزور سالم عمه.", "... يلعب الولد في البيت."], ans: "... الجدة حنونة." },
-          { id: "s4_b", type: "mcq", q: "«... العمّ على الأسرة.» اختر الفعل المناسب:", opts: ["سلّمَ", "سلّمتْ"], ans: "سلّمَ" },
+      u2: {
+        id: "u2",
+        title: "مراجعة الوحدة الثانية: أصدقائي وجيراني",
+        certLabel: "مراجعة الوحدة الثانية: أصدقائي وجيراني",
+        storyTitle: "نص البداية — الوحدة الثانية",
+        storyText: "فِي حَيِّنَا الْهَادِئِ، يَتَبَادَلُ الْأَصْدِقَاءُ وَالْجِيرَانُ التَّحِيَّةَ وَالِاحْتِرَامَ. ذَاتَ مَسَاءٍ، لاحَظَتْ رِيمُ أَنَّ جَارَتَهَا الْكَبِيرَةَ تَحْمِلُ سَلَّةً ثَقِيلَةً، فَأَسْرَعَتْ لِمُسَاعَدَتِهَا حَتَّى بَابِ الْمَنْزِلِ. وَفِي الْيَوْمِ التَّالِي، اجْتَمَعَ أَبْنَاءُ الْحَيِّ لِتَنْظِيفِ الْمَمَرِّ، فَشَكَرَهُمُ الْجَمِيعُ وَسَادَتِ الْمَحَبَّةُ بَيْنَهُمْ.",
+        stations: [
           {
-            id: "s4_c", type: "order", q: "رتّب الكلمات لتكوّن الجملة:",
-            words: ["معَ", "اللّعبَ", "جدّتي", "أُحبّ"],
-            accepted: ["احب اللعب مع جدتي", "مع جدتي احب اللعب"]
-          }
-        ]
-      },
-      {
-        title: "المحطة 5: الإملاء والكتابة (على الورقة)",
-        blocks: [
-          {
-            id: "s5_w", type: "self_dictation", audioKey: "dictation_words", label: "إملاء الكلمات",
-            q: "اكتب الكلمات على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
-            answerText: "التَّمْرُ — الْمَكْتَبَةُ — مَوَدَّةٌ — السُّرُورُ — قَهْوَةٌ"
+            title: "المحطة 1: الاستماع والتحدث",
+            blocks: [
+              { id: "u2_s1_a", type: "audio_mcq", audioKey: "u2_listening", q: "لماذا يشارك الجارُ جيرانه في تنظيف ساحة الحي؟", opts: ["للحفاظ على نظافة المكان", "لجمع الأوراق فقط"], ans: "للحفاظ على نظافة المكان" },
+              { id: "u2_s1_b", type: "mcq", q: "«ـــــ تَصِلُ الْحَافِلَةُ إِلَى الْمَدْرَسَةِ صَبَاحًا؟»", opts: ["مَتَى", "مَاذَا", "أَيْنَ"], ans: "مَتَى" },
+              { id: "u2_s1_c", type: "mcq", q: "زميلك نسي قلمه في الفصل وأراد الكتابة؛ ما التصرّف المناسب؟", opts: ["أُعِيرُهُ قَلَمًا إِضَافِيًّا بِهُدُوءٍ", "أَحْتَفِظُ بِأَقْلَامِي لِي فَقَطْ"], ans: "أُعِيرُهُ قَلَمًا إِضَافِيًّا بِهُدُوءٍ" }
+            ]
           },
           {
-            id: "s5_s", type: "self_dictation", audioKey: "dictation_sentence", label: "إملاء الجمل",
-            q: "اكتب الجمل على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
-            answerText: "يَحْتَرِمُ الصَّغِيرُ الْكَبِيرَ. — زَارَ سَالِمٌ جَدَّتَهُ."
+            title: "المحطة 2: القراءة والثروة اللغوية",
+            blocks: [
+              { id: "u2_s2_a", type: "mcq", q: "«تَأَخَّرَ سَعِيدٌ عَنِ الْمَوْعِدِ بِسَبَبِ الزِّحَامِ، فَاعْتَذَرَ لِصَاحِبِهِ بِابْتِسَامَةٍ فَقَبِلَ عُذْرَهُ.» بماذا قابل الصاحبُ اعتذارَ سعيد؟", opts: ["بقبول العذر", "بالغضب والعتاب"], ans: "بقبول العذر" },
+              { id: "u2_s2_b", type: "mcq", q: "«أُعِينُ جَارِي عِنْدَ الْحَاجَةِ.» ما معنى (أُعِينُ)؟", opts: ["أُسَاعِدُ", "أُودِّعُ"], ans: "أُسَاعِدُ" },
+              { id: "u2_s2_c", type: "mcq", q: "ما ضدّ «الْوَفَاءُ» في الصداقة؟", opts: ["الْغَدْرُ", "الْإِخْلَاصُ"], ans: "الْغَدْرُ" },
+              { id: "u2_s2_d", type: "mcq", q: "ما ضدّ «الِاعْتِدَالُ» في استخدام الماء؟", opts: ["التَّبْذِيرُ", "التَّرْتِيبُ"], ans: "التَّبْذِيرُ" }
+            ]
+          },
+          {
+            title: "المحطة 3: الظواهر الإملائية (صوتي)",
+            blocks: [
+              {
+                id: "u2_s3_lam", type: "voice_grid", q: "استمع لكل زر ثم اختر نوع اللام:", choices: ["شمسية", "قمرية"],
+                items: [
+                  { key: "u2_lam_altareeq", label: "صوت ١", ans: "شمسية" },
+                  { key: "u2_lam_alnajm", label: "صوت ٢", ans: "شمسية" },
+                  { key: "u2_lam_alsalam", label: "صوت ٣", ans: "شمسية" },
+                  { key: "u2_lam_albustan", label: "صوت ٤", ans: "قمرية" },
+                  { key: "u2_lam_alhawa", label: "صوت ٥", ans: "قمرية" },
+                  { key: "u2_lam_alkitab", label: "صوت ٦", ans: "قمرية" }
+                ]
+              },
+              {
+                id: "u2_s3_shaddah", type: "voice_grid", q: "استمع لكل كلمة ثم حدّد وجود التضعيف (الحرف المشدد):", choices: ["مشددة", "غير مشددة"],
+                items: [
+                  { key: "u2_shaddah_muallim", label: "كلمة ١", ans: "مشددة" },
+                  { key: "u2_shaddah_sayyarah", label: "كلمة ٢", ans: "مشددة" },
+                  { key: "u2_shaddah_yurabbi", label: "كلمة ٣", ans: "مشددة" }
+                ]
+              },
+              {
+                id: "u2_s3_tan", type: "voice_grid", q: "استمع لكل كلمة ثم اختر نوع التنوين:", choices: ["ضم", "فتح", "كسر"],
+                items: [
+                  { key: "u2_tanween_bayt", label: "كلمة ١", ans: "ضم" },
+                  { key: "u2_tanween_hadiyyah", label: "كلمة ٢", ans: "فتح" },
+                  { key: "u2_tanween_malab", label: "كلمة ٣", ans: "كسر" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "المحطة 4: التراكيب والأساليب",
+            blocks: [
+              { id: "u2_s4_a", type: "mcq", q: "ما نوع كلمة «يَزْرَعُ»؟", opts: ["فعل", "اسم", "حرف"], ans: "فعل" },
+              { id: "u2_s4_b", type: "mcq", q: "ما جمع كلمة «مَدْرَسَةٌ»؟", opts: ["مَدَارِسُ", "مَدْرَسَتَانِ"], ans: "مَدَارِسُ" },
+              { id: "u2_s4_c", type: "mcq", q: "ما مفرد كلمة «أَشْجَارٌ»؟", opts: ["شَجَرَةٌ", "شَجَرَاتٌ"], ans: "شَجَرَةٌ" },
+              { id: "u2_s4_d", type: "mcq", q: "«ـــــ تَبْدَأُ الْحِصَّةُ؟»", opts: ["مَتَى", "مَاذَا", "أَيْنَ"], ans: "مَتَى" },
+              { id: "u2_s4_e", type: "mcq", q: "«ـــــ تَشْعُرُ عِنْدَ لِقَاءِ صَاحِبِكِ؟»", opts: ["كَيْفَ", "مَتَى", "أَيْنَ"], ans: "كَيْفَ" },
+              {
+                id: "u2_s4_f", type: "order", q: "رتّب الكلمات لتكوّن جملة مفيدة:",
+                words: ["الْهَدِيَّةَ", "قَدَّمَ", "سَامِي"],
+                accepted: ["قدم سامي الهدية", "سامي قدم الهدية"]
+              }
+            ]
+          },
+          {
+            title: "المحطة 5: الكتابة والإملاء",
+            blocks: [
+              {
+                id: "u2_s5_c", type: "self_dictation", audioKey: "u2_listening", label: "نسخ مضبوط",
+                q: "انسخ الجملة بخط النسخ الجميل على السطر ثم قارن:",
+                answerText: "نَتَبَادَلُ التَّحِيَّةَ وَنَحْفَظُ حُقُوقَ الْجِيرَانِ."
+              },
+              {
+                id: "u2_s5_w", type: "self_dictation", audioKey: "u2_dictation_words", label: "إملاء الكلمات",
+                q: "اكتب الكلمات على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
+                answerText: "سَلَامٌ — الْبَيْتُ — مُحِبٌّ"
+              },
+              {
+                id: "u2_s5_s", type: "self_dictation", audioKey: "u2_dictation_sentence", label: "إملاء الجملة",
+                q: "اكتب الجملة على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
+                answerText: "زَارَ طَارِقٌ جَارَهُ الْمَرِيضَ."
+              }
+            ]
           }
         ]
       }
-    ];
+    };
 
     const shuffledOpts = {};
-    STATIONS.forEach(s => s.blocks.forEach(b => {
+    Object.values(UNITS).forEach(u => u.stations.forEach(s => s.blocks.forEach(b => {
       if (b.opts) shuffledOpts[b.id] = shuffle(b.opts);
-    }));
+    })));
 
-    const state = { station: 0, answers: {}, overrides: {}, revealed: {} };
+    const state = {
+      unit: "u1",
+      station: { u1: 0, u2: 0 },
+      answers: { u1: {}, u2: {} },
+      overrides: {},
+      revealed: { u1: {}, u2: {} }
+    };
     const players = {};
+
+    function currentUnit() { return UNITS[state.unit]; }
+    function currentStationIdx() { return state.station[state.unit]; }
+    function currentAnswers() { return state.answers[state.unit]; }
+    function currentRevealed() { return state.revealed[state.unit]; }
 
     function getAudio(key) {
       if (players[key]) return players[key];
@@ -580,6 +741,17 @@ const AUDIO_MAP = {
       return `<div class="audio-bar"><strong>${label}:</strong><button class="action" id="${uid}_b">تشغيل</button><input type="range" id="${uid}_r" min="0" max="100" value="0" step="0.1"/><span class="muted" id="${uid}_t">0:00 / 0:00</span><span class="muted" id="${uid}_s"></span></div>`;
     }
 
+    function selectUnit(unitId) {
+      if (!UNITS[unitId]) return;
+      state.unit = unitId;
+      document.getElementById("unitBtn-u1").classList.toggle("active", unitId === "u1");
+      document.getElementById("unitBtn-u2").classList.toggle("active", unitId === "u2");
+      document.getElementById("headerTitle").textContent = UNITS[unitId].title;
+      document.getElementById("homeTitle").textContent = `أهلًا بك في ${UNITS[unitId].title}`;
+      renderStation();
+      applyCertName();
+    }
+
     function switchPage(page) {
       ["home", "student", "teacher", "cert", "credits"].forEach(p => {
         document.getElementById(`page-${p}`).classList.toggle("hidden", p !== page);
@@ -595,14 +767,22 @@ const AUDIO_MAP = {
 
       if (isStudent) renderStation();
       if (page === "teacher") renderTeacher();
-      if (page === "cert") syncStats();
+      if (page === "cert") { applyCertName(); syncStats(); }
     }
 
     function renderStation() {
-      const pills = document.getElementById("stationPills");
-      pills.innerHTML = STATIONS.map((s, i) => `<button class="pill ${i === state.station ? "active" : ""}" onclick="state.station=${i};renderStation();">${s.title}</button>`).join("");
+      const unit = currentUnit();
+      const sIdx = currentStationIdx();
+      const ansMap = currentAnswers();
+      const revMap = currentRevealed();
 
-      const st = STATIONS[state.station];
+      document.getElementById("unitStoryBox").innerHTML =
+        `<strong>${unit.storyTitle}:</strong><p style="margin:6px 0 0;">${unit.storyText}</p>`;
+
+      const pills = document.getElementById("stationPills");
+      pills.innerHTML = unit.stations.map((s, i) => `<button class="pill ${i === sIdx ? "active" : ""}" onclick="state.station[state.unit]=${i};renderStation();">${s.title}</button>`).join("");
+
+      const st = unit.stations[sIdx];
       let html = `<h2 style="margin-top:0;">${st.title}</h2>`;
 
       st.blocks.forEach((b, idx) => {
@@ -613,25 +793,25 @@ const AUDIO_MAP = {
         } else if (b.type === "mcq") {
           html += renderOpts(b.id, shuffledOpts[b.id], b.ans);
         } else if (b.type === "order") {
-          const picked = state.answers[b.id]?.picked || [];
+          const picked = ansMap[b.id]?.picked || [];
           const rem = b.words.map((w, i) => ({ w, i })).filter(x => !picked.includes(x.i));
           html += `<div class="word-row">${picked.map(i => `<button class="choice selected" onclick="unpick('${b.id}',${i})">${b.words[i]}</button>`).join("")}</div>`;
           html += `<div class="word-row">${rem.map(x => `<button class="choice" onclick="pick('${b.id}',${x.i})">${x.w}</button>`).join("")}</div>`;
           html += `<button class="action teal" onclick="checkOrder('${b.id}')">تحقق</button> <button class="action" onclick="clearOrder('${b.id}')">مسح</button>`;
-          const fb = state.answers[b.id]?.fb;
-          if (fb) html += `<div class="feedback ${state.answers[b.id].ok ? "ok" : "err"}">${fb}</div>`;
+          const fb = ansMap[b.id]?.fb;
+          if (fb) html += `<div class="feedback ${ansMap[b.id].ok ? "ok" : "err"}">${fb}</div>`;
         } else if (b.type === "voice_grid") {
           html += `<div class="grid-cards">`;
           b.items.forEach((it, k) => {
             const id = `${b.id}_${k}`;
-            const cur = state.answers[id];
+            const cur = ansMap[id];
             html += `<div class="sub-card">${audioWidget(it.key, it.label)}<div class="opts">${b.choices.map(c => `<button class="choice ${cur?.val === c ? "selected" : ""}" onclick="checkGrid('${id}','${c}','${it.ans}')">${c}</button>`).join("")}</div><div class="feedback ${cur ? (cur.ok ? "ok" : "err") : ""}">${cur ? (cur.ok ? "أحسنت" : "أعد المحاولة") : ""}</div></div>`;
           });
           html += `</div>`;
         } else if (b.type === "self_dictation") {
           html += audioWidget(b.audioKey, b.label);
           html += `<button class="action orange" onclick="revealDict('${b.id}')">إظهار الإجابة الصحيحة للمقارنة</button>`;
-          if (state.revealed[b.id]) {
+          if (revMap[b.id]) {
             html += `<div class="answer-reveal">الإجابة الصحيحة: ${b.answerText}</div>`;
           }
         }
@@ -639,40 +819,44 @@ const AUDIO_MAP = {
       });
 
       document.getElementById("stationBody").innerHTML = html;
-      document.getElementById("nextOrCertBtn").textContent = state.station === STATIONS.length - 1 ? "إصدار الشهادة" : "المحطة التالية";
+      document.getElementById("nextOrCertBtn").textContent = sIdx === unit.stations.length - 1 ? "إصدار الشهادة" : "المحطة التالية";
       syncStats();
     }
 
     function renderOpts(id, opts, ans) {
-      const cur = state.answers[id];
+      const cur = currentAnswers()[id];
       return `<div class="opts">${opts.map(o => `<button class="choice ${cur?.val === o ? "selected" : ""}" onclick="checkMcq('${id}','${o.replace(/'/g,"\\'")}','${ans.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div><div class="feedback ${cur ? (cur.ok ? "ok" : "err") : ""}">${cur ? (cur.ok ? "أحسنت! إجابة صحيحة." : "حاول مرة أخرى.") : ""}</div>`;
     }
 
-    function checkMcq(id, val, ans) { state.answers[id] = { val, ok: val === ans }; renderStation(); }
-    function pick(id, i) { const p = state.answers[id]?.picked || []; if (!p.includes(i)) p.push(i); state.answers[id] = { ...(state.answers[id] || {}), picked: p }; renderStation(); }
-    function unpick(id, i) { const p = (state.answers[id]?.picked || []).filter(x => x !== i); state.answers[id] = { ...(state.answers[id] || {}), picked: p }; renderStation(); }
-    function clearOrder(id) { state.answers[id] = { picked: [], ok: false, fb: "" }; renderStation(); }
+    function checkMcq(id, val, ans) { currentAnswers()[id] = { val, ok: val === ans }; renderStation(); }
+    function pick(id, i) { const p = currentAnswers()[id]?.picked || []; if (!p.includes(i)) p.push(i); currentAnswers()[id] = { ...(currentAnswers()[id] || {}), picked: p }; renderStation(); }
+    function unpick(id, i) { const p = (currentAnswers()[id]?.picked || []).filter(x => x !== i); currentAnswers()[id] = { ...(currentAnswers()[id] || {}), picked: p }; renderStation(); }
+    function clearOrder(id) { currentAnswers()[id] = { picked: [], ok: false, fb: "" }; renderStation(); }
 
     function checkOrder(id) {
-      const block = STATIONS.flatMap(s => s.blocks).find(b => b.id === id);
-      const picked = state.answers[id]?.picked || [];
+      const block = currentUnit().stations.flatMap(s => s.blocks).find(b => b.id === id);
+      const picked = currentAnswers()[id]?.picked || [];
       const text = normalizeAr(picked.map(i => block.words[i]).join(" "));
       const ok = block.accepted.map(normalizeAr).includes(text);
-      state.answers[id] = { picked, ok, fb: ok ? "أحسنت! ترتيب صحيح." : "جرّب ترتيبًا آخر." };
+      currentAnswers()[id] = { picked, ok, fb: ok ? "أحسنت! ترتيب صحيح." : "جرّب ترتيبًا آخر." };
       renderStation();
     }
 
-    function checkGrid(id, val, ans) { state.answers[id] = { val, ok: val === ans }; renderStation(); }
-    function revealDict(id) { state.revealed[id] = true; state.answers[id] = { ok: true }; renderStation(); }
+    function checkGrid(id, val, ans) { currentAnswers()[id] = { val, ok: val === ans }; renderStation(); }
+    function revealDict(id) { currentRevealed()[id] = true; currentAnswers()[id] = { ok: true }; renderStation(); }
 
-    function prevStation() { if (state.station > 0) { state.station--; renderStation(); } }
+    function prevStation() {
+      const idx = currentStationIdx();
+      if (idx > 0) { state.station[state.unit] = idx - 1; renderStation(); }
+    }
     function nextStation() {
-      if (state.station < STATIONS.length - 1) { state.station++; renderStation(); }
+      const idx = currentStationIdx();
+      if (idx < currentUnit().stations.length - 1) { state.station[state.unit] = idx + 1; renderStation(); }
       else switchPage("cert");
     }
 
     function syncStats() {
-      const vals = Object.values(state.answers);
+      const vals = Object.values(currentAnswers());
       const done = vals.filter(v => v.ok).length;
       const total = vals.length;
       const stars = total === 0 ? 0 : Math.max(1, Math.round((done / total) * 3));
@@ -683,7 +867,8 @@ const AUDIO_MAP = {
 
     function applyCertName() {
       const n = document.getElementById("studentName").value.trim();
-      document.getElementById("certMsg").textContent = n ? `أحسنت يا ${n} على إتمامك مراجعة الوحدة الأولى: أقاربي.` : "أحسنت يا بطل على إتمامك مراجعة الوحدة الأولى: أقاربي.";
+      const label = currentUnit().certLabel;
+      document.getElementById("certMsg").textContent = n ? `أحسنت يا ${n} على إتمامك ${label}.` : `أحسنت يا بطل على إتمامك ${label}.`;
     }
 
     function renderTeacher() {
