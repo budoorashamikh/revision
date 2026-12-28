@@ -421,23 +421,23 @@
   tanween_ammin: ["audio/tanween-ammin.mp3.m4a", "tanween-ammin.mp3.m4a", "audio/tanween-ammin.mp3", "audio/tanween-ammin.mp3.m4a"],
   tanween_akhun: ["audio/tanween-akhun.mp3.m4a", "tanween-akhun.mp3.m4a", "audio/tanween-akhun.mp3", "audio/tanween-akhun.mp3.m4a"],
 
- // الوحدة الثانية (ملفات منفصلة في الجذر بجانب index.html أولًا، ثم احتياطي audio/)
-  u2_listening: ["./listening-unit2.mp3.m4a", "listening-unit2.mp3.m4a", "./audio/listening-unit2.mp3.m4a"],
-  u2_dictation_words: ["./dictation-words-unit2.mp3.m4a", "dictation-words-unit2.mp3.m4a", "./audio/dictation-words-unit2.mp3.m4a"],
-  u2_dictation_sentence: ["./dictation-sentence-unit2.mp3.m4a", "dictation-sentence-unit2.mp3.m4a", "./audio/dictation-sentence-unit2.mp3.m4a"],
-  u2_lam_altareeq: ["./lam-altareeq.mp3.m4a", "lam-altareeq.mp3.m4a", "./audio/lam-altareeq.mp3.m4a"],
-  u2_lam_alnajm: ["./lam-alnajm.mp3", "lam-alnajm.mp3", "./audio/lam-alnajm.mp3"],
-  u2_lam_alsalam: ["./lam-alsalam.mp3", "lam-alsalam.mp3", "./audio/lam-alsalam.mp3"],
-  u2_lam_albustan: ["./lam-albustan.mp3", "lam-albustan.mp3", "./audio/lam-albustan.mp3"],
-  u2_lam_alhawa: ["./lam-alhawa.mp3", "lam-alhawa.mp3", "./audio/lam-alhawa.mp3"],
-  u2_lam_alkitab: ["./lam-alkitab.mp3", "lam-alkitab.mp3", "./audio/lam-alkitab.mp3"],
-  u2_shaddah_muallim: ["./shaddah-muallim.mp3", "shaddah-muallim.mp3", "./audio/shaddah-muallim.mp3"],
-  u2_shaddah_sayyarah: ["./shaddah-sayyarah.mp3", "shaddah-sayyarah.mp3", "./audio/shaddah-sayyarah.mp3"],
-  u2_shaddah_yurabbi: ["./shaddah-yurabbi.mp3", "shaddah-yurabbi.mp3", "./audio/shaddah-yurabbi.mp3"],
-  u2_tanween_bayt: ["./tanween-bayt.mp3", "tanween-bayt.mp3", "./audio/tanween-bayt.mp3"],
-  u2_tanween_hadiyyah: ["./tanween-hadiyyah.mp3", "tanween-hadiyyah.mp3", "./audio/tanween-hadiyyah.mp3"],
-  u2_tanween_malab: ["./tanween-malab.mp3", "tanween-malab.mp3", "./audio/tanween-malab.mp3"]
-};
+const U2_AUDIO_MAP = {
+  u2_listening: ["./listening-unit2.m4a", "listening-unit2.m4a", "./listening-unit2.mp3", "./audio/listening-unit2.m4a"],
+  u2_dictation_words: ["./dictation-words-unit2.m4a", "dictation-words-unit2.m4a", "./dictation-words-unit2.mp3", "./audio/dictation-words-unit2.m4a"],
+  u2_dictation_sentence: ["./dictation-sentence-unit2.m4a", "dictation-sentence-unit2.m4a", "./dictation-sentence-unit2.mp3", "./audio/dictation-sentence-unit2.m4a"],
+  u2_lam_altareeq: ["./lam-altareeq.m4a", "lam-altareeq.m4a", "./lam-altareeq.mp3", "./audio/lam-altareeq.m4a"],
+  u2_lam_alnajm: ["./lam-alnajm.m4a", "lam-alnajm.m4a", "./lam-alnajm.mp3", "./audio/lam-alnajm.m4a"],
+  u2_lam_alsalam: ["./lam-alsalam.m4a", "lam-alsalam.m4a", "./lam-alsalam.mp3", "./audio/lam-alsalam.m4a"],
+  u2_lam_albustan: ["./lam-albustan.m4a", "lam-albustan.m4a", "./lam-albustan.mp3", "./audio/lam-albustan.m4a"],
+  u2_lam_alhawa: ["./lam-alhawa.m4a", "lam-alhawa.m4a", "./lam-alhawa.mp3", "./audio/lam-alhawa.m4a"],
+  u2_lam_alkitab: ["./lam-alkitab.m4a", "lam-alkitab.m4a", "./lam-alkitab.mp3", "./audio/lam-alkitab.m4a"],
+  u2_shaddah_muallim: ["./shaddah-muallim.m4a", "shaddah-muallim.m4a", "./shaddah-muallim.mp3", "./audio/shaddah-muallim.m4a"],
+  u2_shaddah_sayyarah: ["./shaddah-sayyarah.m4a", "shaddah-sayyarah.m4a", "./shaddah-sayyarah.mp3", "./audio/shaddah-sayyarah.m4a"],
+  u2_shaddah_yurabbi: ["./shaddah-yurabbi.m4a", "shaddah-yurabbi.m4a", "./shaddah-yurabbi.mp3", "./audio/shaddah-yurabbi.m4a"],
+  u2_tanween_bayt: ["./tanween-bayt.m4a", "tanween-bayt.m4a", "./tanween-bayt.mp3", "./audio/tanween-bayt.m4a"],
+  u2_tanween_hadiyyah: ["./tanween-hadiyyah.m4a", "tanween-hadiyyah.m4a", "./tanween-hadiyyah.mp3", "./audio/tanween-hadiyyah.m4a"],
+  u2_tanween_malab: ["./tanween-malab.m4a", "tanween-malab.m4a", "./tanween-malab.mp3", "./audio/tanween-malab.m4a"]
+}; Object.assign(AUDIO_MAP, U2_AUDIO_MAP);
 
 function getAudio(key) {
   if (players[key]) return players[key];
