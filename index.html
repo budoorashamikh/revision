@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراجعة الوحدة الأولى: أقاربي — لغتي ثاني ابتدائي</title>
+  <title>مراجعة — لغتي ثاني ابتدائي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
@@ -332,7 +332,7 @@
   <main id="mainLayout" class="layout single">
     <!-- الرئيسية -->
     <section id="page-home" class="panel">
-      <h2 id="homeTitle">أهلًا بك في مراجعة الوحدة الأولى: أقاربي</h2>
+      <h2 id="homeTitle">أهلًا بك في مراجعة لغتي </h2>
       <p class="muted" id="homeSub">اختر الوحدة من واجهة الطالب أو ابدأ مباشرة.</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
         <button class="action teal" onclick="switchPage('student')">ابدأ مراجعة الطالب</button>
@@ -748,7 +748,7 @@
       document.getElementById("unitBtn-u2").classList.toggle("active", unitId === "u2");
       document.getElementById("headerTitle").textContent = UNITS[unitId].title;
       document.getElementById("homeTitle").textContent = `أهلًا بك في ${UNITS[unitId].title}`;
-      renderStation();
+      switchPage("student");
       applyCertName();
     }
 
