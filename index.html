@@ -332,7 +332,7 @@
   <main id="mainLayout" class="layout single">
     <!-- الرئيسية -->
     <section id="page-home" class="panel">
-      <h2 id="homeTitle">أهلًا بك في مراجعة لغتي </h2>
+      <h2 id="homeTitle">أهلًا بك في مراجعة لغتي</h2>
       <p class="muted" id="homeSub">اختر الوحدة من واجهة الطالب أو ابدأ مباشرة.</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
         <button class="action teal" onclick="switchPage('student')">ابدأ مراجعة الطالب</button>
@@ -373,7 +373,7 @@
     <!-- واجهة المعلم -->
     <section id="page-teacher" class="panel hidden">
       <h2>واجهة المعلم — إدارة الصوتيات والاحتياطي</h2>
-      <p class="muted">يتم التحميل تلقائيًا من مجلد الصوت دون عرض أسماء أو امتدادات الملفات في الواجهة.</p>
+      <p class="muted">يتم التحميل تلقائيًا من ملفات الصوت دون عرض أسماء أو امتدادات الملفات في الواجهة.</p>
       <div id="teacherAudioControls"></div>
     </section>
 
@@ -405,68 +405,39 @@
 
   <script>
     const AUDIO_MAP = {
-  // الوحدة الأولى (محفوظة كما هي)
-  listening: ["audio/listening-unit1-v2.mp3.m4a", "listening-unit1-v2.mp3.m4a", "audio/listening-unit1-v2.mp3", "audio/listening-unit1-v2.mp3.m4a"],
-  dictation_words: ["audio/dictation-words-unit1.mp3.m4a", "dictation-words-unit1.mp3.m4a", "audio/dictation-words-unit1.mp3", "audio/dictation-words-unit1.mp3.m4a"],
-  dictation_sentence: ["audio/dictation-sentence-unit1.mp3.m4a", "dictation-sentence-unit1.mp3.m4a", "audio/dictation-sentence-unit1.mp3", "audio/dictation-sentence-unit1.mp3.m4a"],
-  lam_jaddah: ["audio/lam-aljaddah.mp3.m4a", "lam-aljaddah.mp3.m4a", "audio/lam-aljaddah.mp3", "audio/lam-aljaddah.mp3.m4a"],
-  lam_maktabah: ["audio/lam-almaktabah.mp3.m4a", "lam-almaktabah.mp3.m4a", "audio/lam-almaktabah.mp3", "audio/lam-almaktabah.mp3.m4a"],
-  lam_tamr: ["audio/lam-altamr.mp3.m4a", "lam-altamr.mp3.m4a", "audio/lam-altamr.mp3", "audio/lam-altamr.mp3.m4a"],
-  lam_duyoof: ["audio/lam-alduyoof.mp3.m4a", "lam-alduyoof.mp3.m4a", "audio/lam-alduyoof.mp3", "audio/lam-alduyoof.mp3.m4a"],
-  lam_rahim: ["audio/lam-alrahim.mp3.m4a", "lam-alrahim.mp3.m4a", "audio/lam-alrahim.mp3", "audio/lam-alrahim.mp3.m4a"],
-  end_madrasah: ["audio/end-madrasah.mp3.m4a", "end-madrasah.mp3.m4a", "audio/end-madrasah.mp3", "audio/end-madrasah.mp3.m4a"],
-  end_ukht: ["audio/end-ukht.mp3.m4a", "end-ukht.mp3.m4a", "audio/end-ukht.mp3", "audio/end-ukht.mp3.m4a"],
-  end_baytuhu: ["audio/end-baytuhu.mp3.m4a", "end-baytuhu.mp3.m4a", "audio/end-baytuhu.mp3", "audio/end-baytuhu.mp3.m4a"],
-  tanween_qalaman: ["audio/tanween-qalaman.mp3.m4a", "tanween-qalaman.mp3.m4a", "audio/tanween-qalaman.mp3", "audio/tanween-qalaman.mp3.m4a"],
-  tanween_ammin: ["audio/tanween-ammin.mp3.m4a", "tanween-ammin.mp3.m4a", "audio/tanween-ammin.mp3", "audio/tanween-ammin.mp3.m4a"],
-  tanween_akhun: ["audio/tanween-akhun.mp3.m4a", "tanween-akhun.mp3.m4a", "audio/tanween-akhun.mp3", "audio/tanween-akhun.mp3.m4a"],
-      };
+      // الوحدة الأولى
+      listening: ["./listening-unit1-v2.m4a", "./audio/listening-unit1-v2.mp3.m4a", "./audio/listening-unit1-v2.mp3"],
+      dictation_words: ["./dictation-words-unit1.m4a", "./audio/dictation-words-unit1.mp3.m4a", "./audio/dictation-words-unit1.mp3"],
+      dictation_sentence: ["./dictation-sentence-unit1.m4a", "./audio/dictation-sentence-unit1.mp3.m4a", "./audio/dictation-sentence-unit1.mp3"],
+      lam_jaddah: ["./lam-aljaddah.m4a", "./audio/lam-aljaddah.mp3.m4a", "./audio/lam-aljaddah.mp3"],
+      lam_maktabah: ["./lam-almaktabah.m4a", "./audio/lam-almaktabah.mp3.m4a", "./audio/lam-almaktabah.mp3"],
+      lam_tamr: ["./lam-altamr.m4a", "./audio/lam-altamr.mp3.m4a", "./audio/lam-altamr.mp3"],
+      lam_duyoof: ["./lam-alduyoof.m4a", "./audio/lam-alduyoof.mp3.m4a", "./audio/lam-alduyoof.mp3"],
+      lam_rahim: ["./lam-alrahim.m4a", "./audio/lam-alrahim.mp3.m4a", "./audio/lam-alrahim.mp3"],
+      end_madrasah: ["./end-madrasah.m4a", "./audio/end-madrasah.mp3.m4a", "./audio/end-madrasah.mp3"],
+      end_ukht: ["./end-ukht.m4a", "./audio/end-ukht.mp3.m4a", "./audio/end-ukht.mp3"],
+      end_baytuhu: ["./end-baytuhu.m4a", "./audio/end-baytuhu.mp3.m4a", "./audio/end-baytuhu.mp3"],
+      tanween_qalaman: ["./tanween-qalaman.m4a", "./audio/tanween-qalaman.mp3.m4a", "./audio/tanween-qalaman.mp3"],
+      tanween_ammin: ["./tanween-ammin.m4a", "./audio/tanween-ammin.mp3.m4a", "./audio/tanween-ammin.mp3"],
+      tanween_akhun: ["./tanween-akhun.m4a", "./audio/tanween-akhun.mp3.m4a", "./audio/tanween-akhun.mp3"],
 
-const U2_AUDIO_MAP = {
-  u2_listening: ["./listening-unit2.m4a", "listening-unit2.m4a", "./listening-unit2.mp3", "./audio/listening-unit2.m4a"],
-  u2_dictation_words: ["./dictation-words-unit2.m4a", "dictation-words-unit2.m4a", "./dictation-words-unit2.mp3", "./audio/dictation-words-unit2.m4a"],
-  u2_dictation_sentence: ["./dictation-sentence-unit2.m4a", "dictation-sentence-unit2.m4a", "./dictation-sentence-unit2.mp3", "./audio/dictation-sentence-unit2.m4a"],
-  u2_lam_altareeq: ["./lam-altareeq.m4a", "lam-altareeq.m4a", "./lam-altareeq.mp3", "./audio/lam-altareeq.m4a"],
-  u2_lam_alnajm: ["./lam-alnajm.m4a", "lam-alnajm.m4a", "./lam-alnajm.mp3", "./audio/lam-alnajm.m4a"],
-  u2_lam_alsalam: ["./lam-alsalam.m4a", "lam-alsalam.m4a", "./lam-alsalam.mp3", "./audio/lam-alsalam.m4a"],
-  u2_lam_albustan: ["./lam-albustan.m4a", "lam-albustan.m4a", "./lam-albustan.mp3", "./audio/lam-albustan.m4a"],
-  u2_lam_alhawa: ["./lam-alhawa.m4a", "lam-alhawa.m4a", "./lam-alhawa.mp3", "./audio/lam-alhawa.m4a"],
-  u2_lam_alkitab: ["./lam-alkitab.m4a", "lam-alkitab.m4a", "./lam-alkitab.mp3", "./audio/lam-alkitab.m4a"],
-  u2_shaddah_muallim: ["./shaddah-muallim.m4a", "shaddah-muallim.m4a", "./shaddah-muallim.mp3", "./audio/shaddah-muallim.m4a"],
-  u2_shaddah_sayyarah: ["./shaddah-sayyarah.m4a", "shaddah-sayyarah.m4a", "./shaddah-sayyarah.mp3", "./audio/shaddah-sayyarah.m4a"],
-  u2_shaddah_yurabbi: ["./shaddah-yurabbi.m4a", "shaddah-yurabbi.m4a", "./shaddah-yurabbi.mp3", "./audio/shaddah-yurabbi.m4a"],
-  u2_tanween_bayt: ["./tanween-bayt.m4a", "tanween-bayt.m4a", "./tanween-bayt.mp3", "./audio/tanween-bayt.m4a"],
-  u2_tanween_hadiyyah: ["./tanween-hadiyyah.m4a", "tanween-hadiyyah.m4a", "./tanween-hadiyyah.mp3", "./audio/tanween-hadiyyah.m4a"],
-  u2_tanween_malab: ["./tanween-malab.m4a", "tanween-malab.m4a", "./tanween-malab.mp3", "./audio/tanween-malab.m4a"]
+      // الوحدة الثانية (ملفات منفصلة في الجذر)
+      u2_listening: ["./listening-unit2.m4a", "./listening-unit2.mp3", "./audio/listening-unit2.m4a"],
+      u2_dictation_words: ["./dictation-words-unit2.m4a", "./dictation-words-unit2.mp3", "./audio/dictation-words-unit2.m4a"],
+      u2_dictation_sentence: ["./dictation-sentence-unit2.m4a", "./dictation-sentence-unit2.mp3", "./audio/dictation-sentence-unit2.m4a"],
+      u2_lam_altareeq: ["./lam-altareeq.m4a", "./lam-altareeq.mp3", "./audio/lam-altareeq.m4a"],
+      u2_lam_alnajm: ["./lam-alnajm.m4a", "./lam-alnajm.mp3", "./audio/lam-alnajm.m4a"],
+      u2_lam_alsalam: ["./lam-alsalam.m4a", "./lam-alsalam.mp3", "./audio/lam-alsalam.m4a"],
+      u2_lam_albustan: ["./lam-albustan.m4a", "./lam-albustan.mp3", "./audio/lam-albustan.m4a"],
+      u2_lam_alhawa: ["./lam-alhawa.m4a", "./lam-alhawa.mp3", "./audio/lam-alhawa.m4a"],
+      u2_lam_alkitab: ["./lam-alkitab.m4a", "./lam-alkitab.mp3", "./audio/lam-alkitab.m4a"],
+      u2_shaddah_muallim: ["./shaddah-muallim.m4a", "./shaddah-muallim.mp3", "./audio/shaddah-muallim.m4a"],
+      u2_shaddah_sayyarah: ["./shaddah-sayyarah.m4a", "./shaddah-sayyarah.mp3", "./audio/shaddah-sayyarah.m4a"],
+      u2_shaddah_yurabbi: ["./shaddah-yurabbi.m4a", "./shaddah-yurabbi.mp3", "./audio/shaddah-yurabbi.m4a"],
+      u2_tanween_bayt: ["./tanween-bayt.m4a", "./tanween-bayt.mp3", "./audio/tanween-bayt.m4a"],
+      u2_tanween_hadiyyah: ["./tanween-hadiyyah.m4a", "./tanween-hadiyyah.mp3", "./audio/tanween-hadiyyah.m4a"],
+      u2_tanween_malab: ["./tanween-malab.m4a", "./tanween-malab.mp3", "./audio/tanween-malab.m4a"]
     };
-    Object.assign(AUDIO_MAP, U2_AUDIO_MAP);
-
-function getAudio(key) {
-  if (players[key]) return players[key];
-  const el = new Audio();
-  el.preload = "metadata";
-  players[key] = el;
-
-  if (state.overrides[key]) {
-    el.src = state.overrides[key];
-    return el;
-  }
-
-  const list = AUDIO_MAP[key] || [];
-  let i = 0;
-  const tryLoad = () => {
-    if (i >= list.length) {
-      el.dispatchEvent(new Event("exhausted"));
-      return;
-    }
-    el.src = list[i++];
-    el.load();
-  };
-
-  el.addEventListener("error", tryLoad);
-  tryLoad();
-  return el;
-}
 
     const AUDIO_LABELS = {
       listening: "و1 — نص الاستماع",
@@ -718,18 +689,51 @@ function getAudio(key) {
     function currentAnswers() { return state.answers[state.unit]; }
     function currentRevealed() { return state.revealed[state.unit]; }
 
-    function getAudio(key) {
-      if (players[key]) return players[key];
+    function createAudioForKey(key) {
       const el = new Audio();
       el.preload = "metadata";
-      players[key] = el;
-      if (state.overrides[key]) { el.src = state.overrides[key]; return el; }
-      const list = AUDIO_MAP[key] || [];
-      let i = 0;
-      const tryLoad = () => { if (i < list.length) el.src = list[i++]; };
-      el.addEventListener("error", tryLoad);
-      tryLoad();
+
+      if (state.overrides[key]) {
+        el.dataset.currentSrc = "ملف مرفوع محليًا";
+        el.src = state.overrides[key];
+        return el;
+      }
+
+      const candidates = AUDIO_MAP[key] || [];
+      let index = 0;
+
+      const tryNext = () => {
+        if (index >= candidates.length) {
+          el.dataset.audioMissing = "1";
+          el.dispatchEvent(new Event("audio_missing"));
+          return;
+        }
+        const url = candidates[index++];
+        el.dataset.currentSrc = url;
+        el.src = url;
+        el.load();
+      };
+
+      el.addEventListener("error", () => {
+        const code = el.error ? el.error.code : 0;
+        el.dataset.lastErrorCode = String(code);
+        tryNext();
+      });
+
+      tryNext();
       return el;
+    }
+
+    function getAudio(key) {
+      if (state.overrides[key]) {
+        const el = createAudioForKey(key);
+        players[key] = el;
+        return el;
+      }
+      if (!players[key]) {
+        players[key] = createAudioForKey(key);
+      }
+      return players[key];
     }
 
     function fmt(sec) {
@@ -747,26 +751,51 @@ function getAudio(key) {
         const tm = document.getElementById(`${uid}_t`);
         const st = document.getElementById(`${uid}_s`);
         if (!btn) return;
+
         const sync = () => {
-          rng.max = el.duration || 0;
+          rng.max = isFinite(el.duration) ? el.duration : 0;
           rng.value = el.currentTime || 0;
           tm.textContent = `${fmt(el.currentTime)} / ${fmt(el.duration)}`;
         };
-        el.onloadedmetadata = () => { sync(); st.textContent = "جاهز"; };
-        el.ontimeupdate = sync;
-        el.onended = () => { btn.textContent = "تشغيل"; };
-        el.onerror = () => { st.textContent = "لم يُضف صوت بعد"; };
+
+        const onMeta = () => { sync(); st.textContent = "جاهز"; };
+        const onEnded = () => { btn.textContent = "تشغيل"; st.textContent = "انتهى"; };
+        const onMissing = () => {
+          btn.textContent = "تشغيل";
+          const code = el.dataset.lastErrorCode || "?";
+          st.textContent = `فشل (كود ${code}) — ${el.dataset.currentSrc || key}`;
+        };
+
+        el.addEventListener("loadedmetadata", onMeta);
+        el.addEventListener("timeupdate", sync);
+        el.addEventListener("ended", onEnded);
+        el.addEventListener("audio_missing", onMissing);
+
+        if (el.readyState >= 1) onMeta();
+        if (el.dataset.audioMissing === "1") onMissing();
+
         btn.onclick = () => {
           if (el.paused) {
             Object.values(players).forEach(a => { if (a !== el) a.pause(); });
-            el.play().then(() => { btn.textContent = "إيقاف مؤقت"; st.textContent = "يعمل"; })
-              .catch(() => { st.textContent = "لم يُضف صوت بعد"; });
+            if (el.dataset.audioMissing === "1") {
+              delete el.dataset.audioMissing;
+              players[key] = createAudioForKey(key);
+              renderStation();
+              return;
+            }
+            el.play()
+              .then(() => { btn.textContent = "إيقاف مؤقت"; st.textContent = "يعمل"; })
+              .catch(() => onMissing());
           } else {
-            el.pause(); btn.textContent = "استكمال"; st.textContent = "متوقف";
+            el.pause();
+            btn.textContent = "استكمال";
+            st.textContent = "متوقف";
           }
         };
+
         rng.oninput = () => { el.currentTime = Number(rng.value); };
       }, 0);
+
       return `<div class="audio-bar"><strong>${label}:</strong><button class="action" id="${uid}_b">تشغيل</button><input type="range" id="${uid}_r" min="0" max="100" value="0" step="0.1"/><span class="muted" id="${uid}_t">0:00 / 0:00</span><span class="muted" id="${uid}_s"></span></div>`;
     }
 
@@ -905,7 +934,7 @@ function getAudio(key) {
       box.innerHTML = Object.keys(AUDIO_MAP).map(k => `
         <div class="audio-bar">
           <strong>${AUDIO_LABELS[k] || k}</strong>
-          <span class="muted">مرتبط بمجلد الصوت</span>
+          <span class="muted">مرتبط بملفات الصوت</span>
           <input type="file" accept="audio/*" onchange="setOverride('${k}', this)" />
         </div>
       `).join("");
@@ -916,7 +945,9 @@ function getAudio(key) {
       if (!f) return;
       const url = URL.createObjectURL(f);
       state.overrides[k] = url;
-      getAudio(k).src = url;
+      const el = createAudioForKey(k);
+      players[k] = el;
+      renderStation();
     }
 
     switchPage("home");
