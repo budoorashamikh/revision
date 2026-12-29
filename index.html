@@ -452,16 +452,19 @@ const AUDIO_MAP = {
       u3_lam_alusrah: ["./lam-alusrah-u3.mp3", "./audio/lam-alusrah-u3.mp3", "./lam-alusrah-u3.mp3.m4a", "./audio/lam-alusrah-u3.mp3.m4a"],
       u3_lam_alsinn: ["./lam-alsinn-u3.mp3", "./audio/lam-alsinn-u3.mp3", "./lam-alsinn-u3.mp3.m4a", "./audio/lam-alsinn-u3.mp3.m4a"],
 
-      // الوحدة الرابعة (منفصلة: إملاء كلمات ثم إملاء جملة + مهارات)
+      // الوحدة الرابعة (منفصلة: إملاء كلمات ثم إملاء جملة + نسخ مستقل + مفرد/مثنى/جمع)
       u4_listening: ["./audio/listening-unit4.mp3", "./listening-unit4.mp3", "./audio/listening-unit4.mp3.m4a", "./listening-unit4.mp3.m4a"],
+      u4_copy: ["./audio/copy-unit4.mp3", "./copy-unit4.mp3", "./audio/copy-unit4.mp3.m4a", "./copy-unit4.mp3.m4a"],
       u4_dictation_words: ["./audio/dictation-words-unit4.mp3", "./dictation-words-unit4.mp3", "./audio/dictation-words-unit4.mp3.m4a", "./dictation-words-unit4.mp3.m4a"],
       u4_dictation_sentence: ["./audio/dictation-sentence-unit4.mp3", "./dictation-sentence-unit4.mp3", "./audio/dictation-sentence-unit4.mp3.m4a", "./dictation-sentence-unit4.mp3.m4a"],
       u4_mad_qawarib: ["./audio/mad-alif-qawarib.mp3", "./mad-alif-qawarib.mp3", "./audio/mad-alif-qawarib.mp3.m4a", "./mad-alif-qawarib.mp3.m4a"],
       u4_mad_yaluuhu: ["./audio/mad-waw-yaluuhu.mp3", "./mad-waw-yaluuhu.mp3", "./audio/mad-waw-yaluuhu.mp3.m4a", "./mad-waw-yaluuhu.mp3.m4a"],
-      u4_mad_qadeeman: ["./audio/mad-ya-qadeeman.mp3", "./mad-ya-qadeeman.mp3", "./audio/mad-ya-qadeeman.mp3.m4a", "./mad-ya-qadeeman.mp3.m4a"],
-      u4_atf: ["./audio/atf-unit4.mp3", "./atf-unit4.mp3", "./audio/atf-unit4.mp3.m4a", "./atf-unit4.mp3.m4a"],
-      u4_num_nakhlah: ["./audio/number-single-nakhlah.mp3", "./number-single-nakhlah.mp3", "./audio/number-single-nakhlah.mp3.m4a", "./number-single-nakhlah.mp3.m4a"],
-      u4_num_sunbulah: ["./audio/number-single-sunbulah.mp3", "./number-single-sunbulah.mp3", "./audio/number-single-sunbulah.mp3.m4a", "./number-single-sunbulah.mp3.m4a"]
+      u4_mad_qadeeman: ["./audio/mad-ya-qadeeman.mp3", "./mad-ya-qadeeman.mp3", "./audio/mad-ya-qadeeman.mp3.m4a", "./audio/mad-ya-qadeeman.mp3.m4a"],
+      u4_atf: ["./audio/atf-unit4.mp3", "./atf-unit4.mp3", "./audio/atf-unit4.mp3.m4a", "./audio/atf-unit4.mp3.m4a"],
+      u4_num_nakhlah: ["./audio/number-nakhlah-u4.mp3", "./number-nakhlah-u4.mp3", "./audio/number-nakhlah-u4.mp3.m4a", "./audio/number-nakhlah-u4.mp3.m4a"],
+      u4_num_sunbulah: ["./audio/number-sunbulah-u4.mp3", "./number-sunbulah-u4.mp3", "./audio/number-sunbulah-u4.mp3.m4a", "./audio/number-sunbulah-u4.mp3.m4a"],
+      u4_num_silal: ["./audio/number-silal-u4.mp3", "./number-silal-u4.mp3", "./audio/number-silal-u4.mp3.m4a", "./audio/number-silal-u4.mp3.m4a"],
+      u4_num_qura: ["./audio/number-qura-u4.mp3", "./number-qura-u4.mp3", "./audio/number-qura-u4.mp3.m4a", "./audio/number-qura-u4.mp3.m4a"]
     };
 
     const AUDIO_LABELS = {
@@ -510,14 +513,17 @@ const AUDIO_MAP = {
       u3_lam_alsinn: "و3 — لام ٤",
 
       u4_listening: "و4 — نص الاستماع",
+      u4_copy: "و4 — نسخ مضبوط",
       u4_dictation_words: "و4 — إملاء الكلمات",
       u4_dictation_sentence: "و4 — إملاء الجملة",
       u4_mad_qawarib: "و4 — مد ١",
       u4_mad_yaluuhu: "و4 — مد ٢",
       u4_mad_qadeeman: "و4 — مد ٣",
       u4_atf: "و4 — العطف",
-      u4_num_nakhlah: "و4 — عدد مفرد ١",
-      u4_num_sunbulah: "و4 — عدد مفرد ٢"
+      u4_num_nakhlah: "و4 — اسم ١ (نخلة)",
+      u4_num_sunbulah: "و4 — اسم ٢ (سنبلة)",
+      u4_num_silal: "و4 — اسم ٣ (سلال)",
+      u4_num_qura: "و4 — اسم ٤ (قرى)"
     };
 
     function shuffle(arr) {
@@ -865,7 +871,7 @@ const AUDIO_MAP = {
             ]
           },
           {
-            title: "المحطة 4: التراكيب والأساليب (العطف والعدد المفرد)",
+            title: "المحطة 4: التراكيب والأساليب (العطف والعدد)",
             blocks: [
               {
                 id: "u4_s4_atf", type: "audio_mcq", audioKey: "u4_atf",
@@ -874,10 +880,12 @@ const AUDIO_MAP = {
                 ans: "فَـ / ثُمَّ / وَ"
               },
               {
-                id: "u4_s4_num", type: "voice_grid", q: "استمع لكل عبارة ثم اختر الصيغة المطابقة للعدد المفرد:", choices: ["نَخْلَةٌ وَاحِدَةٌ", "سُنْبُلَةٌ وَاحِدَةٌ"],
+                id: "u4_s4_num", type: "voice_grid", q: "استمع لكل كلمة ثم اختر نوعها:", choices: ["مفرد", "مثنى", "جمع"],
                 items: [
-                  { key: "u4_num_nakhlah", label: "صوت ١", ans: "نَخْلَةٌ وَاحِدَةٌ" },
-                  { key: "u4_num_sunbulah", label: "صوت ٢", ans: "سُنْبُلَةٌ وَاحِدَةٌ" }
+                  { key: "u4_num_nakhlah", label: "صوت ١", ans: "مفرد" },
+                  { key: "u4_num_sunbulah", label: "صوت ٢", ans: "مفرد" },
+                  { key: "u4_num_silal", label: "صوت ٣", ans: "جمع" },
+                  { key: "u4_num_qura", label: "صوت ٤", ans: "جمع" }
                 ]
               }
             ]
@@ -886,7 +894,7 @@ const AUDIO_MAP = {
             title: "المحطة 5: الكتابة والإملاء (منفصل)",
             blocks: [
               {
-                id: "u4_s5_c", type: "self_dictation", audioKey: "u4_atf", label: "نسخ مضبوط",
+                id: "u4_s5_c", type: "self_dictation", audioKey: "u4_copy", label: "نسخ مضبوط",
                 q: "انسخ الجملة بخط جميل على السطر ثم قارن:",
                 answerText: "تَمْتَدُّ الْجُذُورُ فِي التُّرْبَةِ لِتَثْبُتَ الشَّجَرَةُ."
               },
