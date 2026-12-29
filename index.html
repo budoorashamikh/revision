@@ -357,7 +357,7 @@
       <h3 style="margin:0 0 12px;">وحدات المنهج</h3>
       <button id="unitBtn-u1" class="unit-btn active" onclick="selectUnit('u1')"><span>01. أقاربي</span><span class="badge">فعال</span></button>
       <button id="unitBtn-u2" class="unit-btn" onclick="selectUnit('u2')"><span>02. أصدقائي وجيراني</span><span class="badge">فعال</span></button>
-      <button class="unit-btn" disabled><span>03. وطني السعودية</span><span class="badge">قريبًا</span></button>
+      <button id="unitBtn-u3" class="unit-btn" onclick="selectUnit('u3')"><span>03. وطني السعودية</span><span class="badge">فعال</span></button>
       <button class="unit-btn" disabled><span>04. الصحة والغذاء</span><span class="badge">قريبًا</span></button>
       <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;" />
       <div style="display:flex; justify-content:space-between;">
@@ -421,7 +421,7 @@ const AUDIO_MAP = {
       tanween_ammin: ["./tanween-ammin.mp3.m4a", "./audio/tanween-ammin.mp3.m4a", "./audio/tanween-ammin.mp3"],
       tanween_akhun: ["./tanween-akhun.mp3.m4a", "./audio/tanween-akhun.mp3.m4a", "./audio/tanween-akhun.mp3"],
 
-      // الوحدة الثانية (مطابقة لأسماء الجذر في المستودع)
+      // الوحدة الثانية
       u2_listening: ["./listening-unit2.mp3.m4a", "./listening-unit2.m4a", "./listening-unit2.mp3"],
       u2_copy: ["./copy-unit2.mp3.m4a", "./copy-unit2.m4a", "./copy-unit2.mp3"],
       u2_dictation_words: ["./dictation-words-unit2.mp3.m4a", "./dictation-words-unit2.m4a", "./dictation-words-unit2.mp3"],
@@ -437,8 +437,22 @@ const AUDIO_MAP = {
       u2_shaddah_yurabbi: ["./shaddah-yurabbi.mp3.m4a", "./shaddah-yurabbi.m4a", "./shaddah-yurabbi.mp3"],
       u2_tanween_bayt: ["./tanween-bayt.mp3.m4a", "./tanween-bayt.m4a", "./tanween-bayt.mp3"],
       u2_tanween_hadiyyah: ["./tanween-hadiyyah.mp3.m4a", "./tanween-hadiyyah.m4a", "./tanween-hadiyyah.mp3"],
-      u2_tanween_malab: ["./tanween-malab.mp3.m4a", "./tanween-malab.m4a", "./tanween-malab.mp3"]
+      u2_tanween_malab: ["./tanween-malab.mp3.m4a", "./tanween-malab.m4a", "./tanween-malab.mp3"],
+
+      // الوحدة الثالثة (يدعم الجذر و ./audio/ وامتدادات .mp3 و .mp3.m4a)
+      u3_listening: ["./listening-unit3.mp3", "./audio/listening-unit3.mp3", "./listening-unit3.mp3.m4a", "./audio/listening-unit3.mp3.m4a"],
+      u3_dictation_words: ["./dictation-words-unit3.mp3", "./audio/dictation-words-unit3.mp3", "./dictation-words-unit3.mp3.m4a", "./audio/dictation-words-unit3.mp3.m4a"],
+      u3_dictation_sentence: ["./dictation-sentence-unit3.mp3", "./audio/dictation-sentence-unit3.mp3", "./dictation-sentence-unit3.mp3.m4a", "./audio/dictation-sentence-unit3.mp3.m4a"],
+      u3_tanween_sabahan: ["./tanween-sabahan-u3.mp3", "./audio/tanween-sabahan-u3.mp3", "./tanween-sabahan-u3.mp3.m4a", "./audio/tanween-sabahan-u3.mp3.m4a"],
+      u3_tanween_biladun: ["./tanween-biladun-u3.mp3", "./audio/tanween-biladun-u3.mp3", "./tanween-biladun-u3.mp3.m4a", "./audio/tanween-biladun-u3.mp3.m4a"],
+      u3_tanween_mawqifin: ["./tanween-mawqifin-u3.mp3", "./audio/tanween-mawqifin-u3.mp3", "./tanween-mawqifin-u3.mp3.m4a", "./audio/tanween-mawqifin-u3.mp3.m4a"],
+      u3_tanween_eedan: ["./tanween-eedan-u3.mp3", "./audio/tanween-eedan-u3.mp3", "./tanween-eedan-u3.mp3.m4a", "./audio/tanween-eedan-u3.mp3.m4a"],
+      u3_lam_alsalah: ["./lam-alsalah-u3.mp3", "./audio/lam-alsalah-u3.mp3", "./lam-alsalah-u3.mp3.m4a", "./audio/lam-alsalah-u3.mp3.m4a"],
+      u3_lam_aleed: ["./lam-aleed-u3.mp3", "./audio/lam-aleed-u3.mp3", "./lam-aleed-u3.mp3.m4a", "./audio/lam-aleed-u3.mp3.m4a"],
+      u3_lam_alusrah: ["./lam-alusrah-u3.mp3", "./audio/lam-alusrah-u3.mp3", "./lam-alusrah-u3.mp3.m4a", "./audio/lam-alusrah-u3.mp3.m4a"],
+      u3_lam_alsinn: ["./lam-alsinn-u3.mp3", "./audio/lam-alsinn-u3.mp3", "./lam-alsinn-u3.mp3.m4a", "./audio/lam-alsinn-u3.mp3.m4a"]
     };
+
     const AUDIO_LABELS = {
       listening: "و1 — نص الاستماع",
       dictation_words: "و1 — إملاء الكلمات",
@@ -470,7 +484,19 @@ const AUDIO_MAP = {
       u2_shaddah_yurabbi: "و2 — تشديد ٣",
       u2_tanween_bayt: "و2 — تنوين ١",
       u2_tanween_hadiyyah: "و2 — تنوين ٢",
-      u2_tanween_malab: "و2 — تنوين ٣"
+      u2_tanween_malab: "و2 — تنوين ٣",
+
+      u3_listening: "و3 — نص الاستماع",
+      u3_dictation_words: "و3 — إملاء الكلمات",
+      u3_dictation_sentence: "و3 — إملاء الجملة",
+      u3_tanween_sabahan: "و3 — تنوين ١",
+      u3_tanween_biladun: "و3 — تنوين ٢",
+      u3_tanween_mawqifin: "و3 — تنوين ٣",
+      u3_tanween_eedan: "و3 — تنوين ٤",
+      u3_lam_alsalah: "و3 — لام ١",
+      u3_lam_aleed: "و3 — لام ٢",
+      u3_lam_alusrah: "و3 — لام ٣",
+      u3_lam_alsinn: "و3 — لام ٤"
     };
 
     function shuffle(arr) {
@@ -650,7 +676,7 @@ const AUDIO_MAP = {
           {
             title: "المحطة 5: الكتابة والإملاء",
             blocks: [
-             {
+              {
                 id: "u2_s5_c", type: "self_dictation", audioKey: "u2_copy", label: "نسخ مضبوط",
                 q: "انسخ الجملة بخط النسخ الجميل على السطر ثم قارن:",
                 answerText: "نَتَبَادَلُ التَّحِيَّةَ وَنَحْفَظُ حُقُوقَ الْجِيرَانِ."
@@ -668,6 +694,117 @@ const AUDIO_MAP = {
             ]
           }
         ]
+      },
+      u3: {
+        id: "u3",
+        title: "مراجعة الوحدة الثالثة: وطني السعودية",
+        certLabel: "مراجعة الوحدة الثالثة: وطني السعودية",
+        storyTitle: "نص البداية — الوحدة الثالثة",
+        storyText: "فِي صَبَاحِ الْعِيدِ، هَنَّأَ طَارِقٌ جَارَهُ أَبَا فَهْدٍ، ثُمَّ انْطَلَقَتِ الْأُسْرَةُ نَحْوَ الْمَسْجِدِ الْحَرَامِ لِأَدَاءِ الصَّلَاةِ، وَبَعْدَ أَيَّامٍ سَافَرُوا إِلَى الْمَدِينَةِ الْمُنَوَّرَةِ لِزِيَارَةِ الْمَسْجِدِ النَّبَوِيِّ. قَالَتِ الْأُمُّ: لَا تَدْفَعْ غَيْرَكَ عِنْدَ الِازْدِحَامِ، وَاحْتَرِمْ كِبَارَ السِّنِّ.",
+        stations: [
+          {
+            title: "المحطة 1: الاستماع والفهم",
+            blocks: [
+              { id: "u3_s1_a", type: "audio_mcq", audioKey: "u3_listening", q: "مَنْ هَنَّأَ الْجَارَ فِي صَبَاحِ الْعِيدِ؟", opts: ["طَارِقٌ", "فَهْدٌ", "سَالِمٌ"], ans: "طَارِقٌ" },
+              { id: "u3_s1_b", type: "mcq", q: "كَيْفَ تَصَرَّفَتِ الْأُسْرَةُ عِنْدَ الِازْدِحَامِ؟", opts: ["سُلُوكٌ إِيجَابِيٌّ: عَدَمُ الدَّفْعِ وَاحْتِرَامُ كِبَارِ السِّنِّ", "سُلُوكٌ سَلْبِيٌّ: التَّزَاحُمُ وَرَفْعُ الصَّوْتِ"], ans: "سُلُوكٌ إِيجَابِيٌّ: عَدَمُ الدَّفْعِ وَاحْتِرَامُ كِبَارِ السِّنِّ" },
+              { id: "u3_s1_c", type: "mcq", q: "مَا الْعِبَارَةُ الْمُنَاسِبَةُ لِلتَّهْنِئَةِ فِي الْعِيدِ؟", opts: ["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ", "إِلَى اللِّقَاءِ غَدًا", "شُكْرًا لِحُضُورِكَ"], ans: "كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ" }
+            ]
+          },
+          {
+            title: "المحطة 2: الظواهر الصوتية (التنوين + اللام)",
+            blocks: [
+              {
+                id: "u3_s2_tan", type: "voice_grid", q: "استمع لكل كلمة ثم اختر نوع التنوين:", choices: ["فتح", "ضم", "كسر"],
+                items: [
+                  { key: "u3_tanween_sabahan", label: "تنوين ١", ans: "فتح" },
+                  { key: "u3_tanween_biladun", label: "تنوين ٢", ans: "ضم" },
+                  { key: "u3_tanween_mawqifin", label: "تنوين ٣", ans: "كسر" },
+                  { key: "u3_tanween_eedan", label: "تنوين ٤", ans: "فتح" }
+                ]
+              },
+              {
+                id: "u3_s2_lam", type: "voice_grid", q: "استمع لكل زر ثم اختر نوع اللام:", choices: ["شمسية", "قمرية"],
+                items: [
+                  { key: "u3_lam_alsalah", label: "لام ١", ans: "شمسية" },
+                  { key: "u3_lam_aleed", label: "لام ٢", ans: "قمرية" },
+                  { key: "u3_lam_alusrah", label: "لام ٣", ans: "قمرية" },
+                  { key: "u3_lam_alsinn", label: "لام ٤", ans: "شمسية" }
+                ]
+              }
+            ]
+          },
+          {
+            title: "المحطة 3: التراكيب والأساليب اللغوية",
+            blocks: [
+              {
+                id: "u3_s3_nahi1", type: "mcq",
+                q: "مُحَمَّدٌ يَرْمِي قُمَامَةً فِي الشَّارِعِ، مَا أُسْلُوبُ النَّهْيِ الصَّحِيحُ؟",
+                opts: ["لَا تَرْمِ الْقُمَامَةَ فِي الشَّارِعِ.", "لَا يُحِبُّ الْقُمَامَةَ.", "يَرْمِي الْقُمَامَةَ."],
+                ans: "لَا تَرْمِ الْقُمَامَةَ فِي الشَّارِعِ."
+              },
+              {
+                id: "u3_s3_nahi2", type: "mcq",
+                q: "سَالِمٌ يَرْفَعُ صَوْتَهُ فِي الْمَسْجِدِ، كَيْفَ تَنْهَاهُ؟",
+                opts: ["لَا تَرْفَعْ صَوْتَكَ فِي الْمَسْجِدِ.", "لَا يَرْفَعُ صَوْتَهُ.", "الصَّوْتُ عَالٍ."],
+                ans: "لَا تَرْفَعْ صَوْتَكَ فِي الْمَسْجِدِ."
+              },
+              {
+                id: "u3_s3_verb1", type: "mcq",
+                q: "«ـــــ الْأُمُّ الِاحْتِفَالَ.» اختر الفعل المناسب:",
+                opts: ["حَضَرَتْ", "حَضَرَ"],
+                ans: "حَضَرَتْ"
+              },
+              {
+                id: "u3_s3_verb2", type: "mcq",
+                q: "«ـــــ الْجُنْدِيُّ حُدُودَ الْوَطَنِ.» اختر الفعل المناسب:",
+                opts: ["يَحْفَظُ", "تَحْفَظُ"],
+                ans: "يَحْفَظُ"
+              },
+              {
+                id: "u3_s3_q", type: "mcq",
+                q: "«ـــــ تَقَعُ الْكَعْبَةُ الْمُشَرَّفَةُ؟» اختر أداة الاستفهام المناسبة:",
+                opts: ["أَيْنَ", "مَتَى", "كَمْ"],
+                ans: "أَيْنَ"
+              }
+            ]
+          },
+          {
+            title: "المحطة 4: الأصناف اللغوية والمفردات",
+            blocks: [
+              { id: "u3_s4_num1", type: "mcq", q: "مَا جَمْعُ كَلِمَةِ «بَلَدٌ»؟", opts: ["بُلْدَانٌ", "بَلَدَانِ"], ans: "بُلْدَانٌ" },
+              { id: "u3_s4_num2", type: "mcq", q: "مَا مُثَنَّى كَلِمَةِ «زَائِرٌ»؟", opts: ["زَائِرَانِ", "زَائِرُونَ"], ans: "زَائِرَانِ" },
+              { id: "u3_s4_syn", type: "mcq", q: "مَا مُرَادِفُ (يُهَنِّئُ)؟", opts: ["يُبَارِكُ", "يَبْتَعِدُ"], ans: "يُبَارِكُ" },
+              { id: "u3_s4_ant", type: "mcq", q: "مَا ضِدُّ (الْحُبِّ)؟", opts: ["الْكُرْهُ", "الْوِدُّ"], ans: "الْكُرْهُ" }
+            ]
+          },
+          {
+            title: "المحطة 5: الإملاء والقيم",
+            blocks: [
+              {
+                id: "u3_s5_w", type: "self_dictation", audioKey: "u3_dictation_words", label: "إملاء الكلمات",
+                q: "اكتب الكلمات على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
+                answerText: "الْعِيدُ — تَهْنِئَةٌ — الْمَدِينَةُ — أَخِي"
+              },
+              {
+                id: "u3_s5_s", type: "self_dictation", audioKey: "u3_dictation_sentence", label: "إملاء الجملة",
+                q: "اكتب الجملة على ورقتك ثم اضغط «إظهار الإجابة الصحيحة للمقارنة»:",
+                answerText: "زَارَ أَحْمَدُ الْمَسْجِدَ النَّبَوِيَّ."
+              },
+              {
+                id: "u3_s5_val1", type: "mcq",
+                q: "مُسَاعَدَةُ مُعْتَمِرٍ تَائِهٍ:",
+                opts: ["سُلُوكٌ إِيجَابِيٌّ", "سُلُوكٌ سَلْبِيٌّ"],
+                ans: "سُلُوكٌ إِيجَابِيٌّ"
+              },
+              {
+                id: "u3_s5_val2", type: "mcq",
+                q: "تَشْوِيهُ مَقَاعِدِ الْحَدِيقَةِ:",
+                opts: ["سُلُوكٌ سَلْبِيٌّ", "سُلُوكٌ إِيجَابِيٌّ"],
+                ans: "سُلُوكٌ سَلْبِيٌّ"
+              }
+            ]
+          }
+        ]
       }
     };
 
@@ -678,10 +815,10 @@ const AUDIO_MAP = {
 
     const state = {
       unit: "u1",
-      station: { u1: 0, u2: 0 },
-      answers: { u1: {}, u2: {} },
+      station: { u1: 0, u2: 0, u3: 0 },
+      answers: { u1: {}, u2: {}, u3: {} },
       overrides: {},
-      revealed: { u1: {}, u2: {} }
+      revealed: { u1: {}, u2: {}, u3: {} }
     };
     const players = {};
 
@@ -805,6 +942,7 @@ const AUDIO_MAP = {
       state.unit = unitId;
       document.getElementById("unitBtn-u1").classList.toggle("active", unitId === "u1");
       document.getElementById("unitBtn-u2").classList.toggle("active", unitId === "u2");
+      document.getElementById("unitBtn-u3").classList.toggle("active", unitId === "u3");
       document.getElementById("headerTitle").textContent = UNITS[unitId].title;
       document.getElementById("homeTitle").textContent = `أهلًا بك في ${UNITS[unitId].title}`;
       switchPage("student");
